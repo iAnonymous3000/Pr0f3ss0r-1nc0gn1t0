@@ -1,6 +1,5 @@
 # Base Configuration
 baseURL: 'https://profincognito.me/'
-languageCode: 'en-us'
 locale: 'en-us'
 title: 'Sooraj Sathyanarayanan'
 theme: 'hugo-WonderMod'
@@ -9,7 +8,7 @@ enableGitInfo: false
 enableRobotsTXT: true
 enableEmoji: true
 
-# Public dates describe publication only, never Git or filesystem activity.
+# Dates are editorial metadata. Never expose build, Git or filesystem timestamps.
 frontmatter:
   date: [date, publishdate, pubdate, published]
   publishDate: [publishdate, pubdate, published, date]
@@ -19,6 +18,17 @@ frontmatter:
 pagination:
   pagerSize: 10
 summaryLength: 70
+
+# Keep the two unverified donation codes out of static output while Support is paused.
+# Restore these only together with showCryptoSupport in content/support/index.md.
+module:
+  mounts:
+    - source: static
+      target: static
+      files:
+        - "! images/content/support-38d62943-7b5d-4590-a7b8-a2ef26ec3140.png"
+        - "! images/content/support-ab327dbe-cbbc-4f84-9e87-297b9df9cb76.png"
+        - "**"
 
 # Production Settings
 buildDrafts: false
@@ -50,6 +60,7 @@ params:
     publisherType: Person
     sameAs:
       - "https://github.com/iAnonymous3000"
+      - "https://orcid.org/0009-0004-1987-9278"
       - "https://scholar.google.com/citations?user=NwIwfYkAAAAJ"
       - "https://www.linkedin.com/in/soorajsathyanarayanan/"
       - "https://x.com/iAnonymous3000"
@@ -79,12 +90,12 @@ params:
       url: "https://bsky.app/profile/profincognito.me"
       title: "Bluesky"
     - name: "RSS Feed"
-      url: "/index.xml"
-      title: "RSS Feed"  
-  
+      url: "index.xml"
+      title: "RSS Feed"
+
 # Site Label
   label:
-    text: "Pr0f3ss0r 1nc0gn1t0"
+    text: "ProfIncognito"
     icon: "images/favicon/favicon-45x45.png"
 
   # Repository Info
@@ -95,7 +106,7 @@ params:
   defaultTheme: dark
   disableThemeToggle: false
   showReadingTime: true
-  showWordCount: true
+  showWordCount: false
   showBreadCrumbs: true
   showToc: true
   showPostNavLinks: true
@@ -124,42 +135,30 @@ params:
     - name: "googlescholar"
       url: "https://scholar.google.com/citations?user=NwIwfYkAAAAJ"
       title: "Google Scholar"
-    - name: "x" 
+    - name: "x"
       url: "https://x.com/iAnonymous3000"
       title: "X (formerly Twitter)"
     - name: "mastodon"
       url: "https://mastodon.social/@ianonymous3000"
       title: "Mastodon"
       rel: "me"
-    - name: "bsky"  
+    - name: "bsky"
       url: "https://bsky.app/profile/profincognito.me"
       title: "Bluesky"
     - name: "rss"
-      url: "/index.xml"
+      url: "index.xml"
       title: "RSS Feed"
 
   # Search Configuration
   search:
     enable: true
-    type: "client"
     contentLength: 4000
-    placeholder: "Search the archives..."
     maxResults: 10
-    minMatch: 0
-    highlightTag: "em"
-    noResultsFound: "No results found"
-    preload: true
-    trigger: "focus"
-    resultContentWordCount: 240
     fuseOpts:
-      isCaseSensitive: false
-      shouldSort: true
-      location: 0
-      distance: 1000
       threshold: 0.3
       minMatchCharLength: 3
-      keys: ["title", "permalink", "summary", "content"]
-  
+      keys: ["title", "terms", "summary", "content"]
+
   # Edit Post Configuration
   editPost:
     URL: "https://github.com/iAnonymous3000/Pr0f3ss0r-1nc0gn1t0/blob/main/content"
@@ -169,77 +168,42 @@ params:
   # Profile Mode Configuration
   profileMode:
     enabled: true
-    title: "Sooraj Sathyanarayanan"
-    subtitle: "Program Manager at Brave · Cybersecurity & privacy research"
     imageUrl: "images/profile/avatar.jpg"
     imageWidth: 120
     imageHeight: 120
-    imageTitle: "Sooraj Sathyanarayanan"
-    buttons:
-      - name: "Selected work"
-        url: "projects/"
-      - name: "About my work"
-        url: "about/"
-      - name: "Publications"
-        url: "research/"
-      - name: "VERIFIED WITH KEYOXIDE ✓"
-        url: "https://keyoxide.org/aspe:keyoxide.org:3VP5CIVZ6MQ767ELCSBRCPSV4M"
-        rel: "me noopener"
+    keyoxide: "https://keyoxide.org/aspe:keyoxide.org:3VP5CIVZ6MQ767ELCSBRCPSV4M"
 
-# Navigation Menu
+# Secondary pages and profile links remain available in the footer.
 menu:
   main:
-    - identifier: blog
-      name: Blog
-      url: /blog/
+    - identifier: investigations
+      name: Investigations
+      pageRef: /investigations
       weight: 10
-      params:
-        feedIcon: true
-        feedURL: /blog/index.xml
-    - identifier: research
-      name: Research
-      url: /research/
-      weight: 20
-      params:
-        feedIcon: true
-        feedURL: /research/index.xml    
     - identifier: projects
       name: Projects
-      url: /projects/
+      pageRef: /projects
+      weight: 20
+    - identifier: research
+      name: Research
+      pageRef: /research
       weight: 30
-      params:
-        feedIcon: true
-        feedURL: /projects/index.xml    
+    - identifier: blog
+      name: Writing
+      pageRef: /blog
+      weight: 40
     - identifier: tools
       name: Tools
-      url: /tools/
-      weight: 35
-      params:
-        feedIcon: true
-        feedURL: /tools/index.xml
-    - identifier: chess
-      name: Chess
-      url: /chess/
-      weight: 40
-      params:
-        feedIcon: true
-        feedURL: /chess/index.xml    
-    - identifier: tags
-      name: Tags
-      url: /tags/
-      weight: 50    
-    - identifier: search
-      name: Search
-      url: /search/
-      weight: 60    
+      pageRef: /tools
+      weight: 50
     - identifier: about
       name: About
-      url: /about/
+      pageRef: /about
+      weight: 60
+    - identifier: search
+      name: Search
+      pageRef: /search
       weight: 70
-    - identifier: support
-      name: Support
-      url: /support/
-      weight: 80
 
 # Content Organization
 taxonomies:
@@ -252,6 +216,7 @@ outputs:
     - HTML
     - RSS
     - JSON  # Important for search functionality
+    - LLMS
   section:
     - HTML
     - RSS
@@ -263,6 +228,11 @@ outputs:
 
 # Output Formats
 outputFormats:
+  LLMS:
+    mediaType: "text/plain"
+    baseName: "llms"
+    isPlainText: true
+    rel: "describedby"
   RSS:
     mediaType: "application/rss+xml"
     baseName: "index"

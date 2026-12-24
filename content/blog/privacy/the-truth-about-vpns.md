@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-12-10"
+archiveRecord: true
 title: "The Truth About VPNs: Untangling the Hype, the Lies, and the Reality"
 description: "A comprehensive technical analysis of VPN technology, privacy myths, security implications, and how to evaluate VPN providers beyond marketing claims."
 tags:
@@ -14,6 +15,8 @@ tags:
   - DNS
   - IPv6
 ---
+
+> **Disclosure.** I work at Brave, which offers a competing VPN. This piece was in my archive before I joined the company in December 2025.
 
 If you’ve browsed the web lately, you’ve probably seen ads for “life-changing” VPN services: just hit a button and poof—complete online invisibility, ironclad security, and the freedom to roam the web without a care. Except, that’s mostly marketing smoke and mirrors. As a privacy and security researcher, I’ve witnessed the VPN industry explode with bold claims and affiliate-driven hype. While a VPN can be useful, it’s not a magic cloak of anonymity and protection. In this post, we’ll dissect myths, set realistic expectations, and give you a framework to choose a VPN (if you truly need one).
 

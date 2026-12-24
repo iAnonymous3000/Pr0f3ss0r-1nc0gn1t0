@@ -1,19 +1,25 @@
-{{- $scratch := newScratch }}
-
-{{- if (.Param "ShowReadingTime") -}}
-{{- $scratch.Add "meta" (slice (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime))) }}
-{{- end }}
-
-{{- if (.Param "ShowWordCount") -}}
-{{- $scratch.Add "meta" (slice (i18n "words" .WordCount | default (printf "%d words" .WordCount))) }}
-{{- end }}
-
-{{- if not (.Param "hideAuthor") -}}
-{{- with (partial "author.html" .) }}
-{{- $scratch.Add "meta" (slice .) }}
-{{- end }}
-{{- end }}
-
-{{- with ($scratch.Get "meta") }}
-{{- delimit . "&nbsp;·&nbsp;" | safeHTML -}}
+{{- $dates := slice -}}
+{{- if .Params.eventMonth -}}
+  {{- $dates = $dates | append (printf "Work from %s" .Params.eventMonth) -}}
 {{- end -}}
+{{- if and .Params.archiveRecord (not .Date.IsZero) -}}
+  {{- $dates = $dates | append (printf "In the archive by <time datetime=\"%s\">%s</time>" (.Date.Format "2006-01") (.Date.Format "January 2006")) -}}
+{{- else if and (eq .Section "projects") .Params.recordType (not .Date.IsZero) -}}
+  {{- $dates = $dates | append (printf "Profile written <time datetime=\"%s\">%s</time>" (.Date.Format "2006-01-02") (.Date.Format "January 2, 2006")) -}}
+{{- else if and (not .PublishDate.IsZero) (in (slice "blog" "research" "chess" "investigations") .Section) -}}
+  {{- $dates = $dates | append (printf "%s<time datetime=\"%s\">%s</time>" (cond (isset .Params "eventmonth") "Written " "") (.PublishDate.Format "2006-01-02") (.PublishDate.Format "January 2, 2006")) -}}
+{{- end -}}
+{{- with $dates -}}
+  <span class="post-dates">{{ delimit . " · " | safeHTML }}</span>
+{{- end -}}
+{{- $meta := slice -}}
+{{- if (.Param "ShowReadingTime") -}}
+  {{- $meta = $meta | append (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime)) -}}
+{{- end -}}
+{{- if (.Param "ShowWordCount") -}}
+  {{- $meta = $meta | append (i18n "words" .WordCount | default (printf "%d words" .WordCount)) -}}
+{{- end -}}
+{{- if not (.Param "hideAuthor") -}}
+  {{- with (partial "author.html" .) }}{{ $meta = $meta | append . }}{{ end -}}
+{{- end -}}
+{{- delimit $meta "&nbsp;·&nbsp;" | safeHTML -}}

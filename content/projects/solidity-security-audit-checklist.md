@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-19"
+archiveRecord: true
 title: "Solidity Security Audit Checklist"
 description: "A comprehensive checklist and resource guide for auditing Solidity smart contracts"
 ---
 
-# Solidity Security Audit Checklist
+<span id="solidity-security-audit-checklist"></span>
 
 ## Project Overview
 A comprehensive checklist and toolkit designed to help developers, auditors, and security researchers identify common vulnerabilities in Solidity smart contracts. This resource provides structured guidance for conducting thorough security audits and implementing secure coding practices.

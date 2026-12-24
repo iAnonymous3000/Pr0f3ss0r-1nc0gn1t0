@@ -1,0 +1,20 @@
+{{- /* All searchable destinations are generated from their actual pages. */ -}}
+{{- $rows := slice -}}
+{{- range union site.RegularPages site.Sections -}}
+  {{- if and (not .Params.searchHidden) (not (in (slice "search" "archives") .Layout)) -}}
+    {{- $section := .FirstSection.Title | default .Section -}}
+    {{- if .IsSection }}{{ $section = "Section" }}{{ end -}}
+    {{- if .Params.hideFromToolsCards }}{{ $section = "Directory archive" }}{{ end -}}
+    {{- if eq .Params.recordType "paper" }}{{ $section = .Params.venue }}{{ end -}}
+    {{- if and (eq .Section "tools") .IsPage (not .Params.hideFromToolsCards) }}{{ $section = "Tools directory" }}{{ end -}}
+    {{- $summary := .Description | default .Params.summary | default .Summary | plainify | htmlUnescape | truncate 240 -}}
+    {{- $content := .Plain | htmlUnescape | strings.Truncate site.Params.search.contentLength -}}
+    {{- /* Display the relationship separately from the fields scored by Fuse. */ -}}
+    {{- $affiliation := partial "affiliation.html" . | plainify | strings.TrimSpace -}}
+    {{- $rows = $rows | append (dict "title" .Title "section" $section "content" $content
+         "affiliation" $affiliation
+         "permalink" .RelPermalink "summary" $summary "doi" (.Params.doi | default "")
+         "terms" (.Params.searchTerms | default slice) "record" (.Params.recordType | default "")) -}}
+  {{- end -}}
+{{- end -}}
+{{- $rows | jsonify -}}

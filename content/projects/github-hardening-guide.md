@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-21"
+archiveRecord: true
 title: "GitHub Security Hardening Guide"
 description: "A comprehensive guide to enhancing the security of your GitHub repositories and organizations through best practices, monitoring, and advanced security features"
 ---
 
-# GitHub Security Hardening Guide
+<span id="github-security-hardening-guide"></span>
 
 ## Project Overview
 This guide provides comprehensive security recommendations for protecting GitHub repositories and organizations. From basic security measures to advanced features, we cover essential steps for securing your codebase, preventing unauthorized access, and maintaining development workflow integrity.

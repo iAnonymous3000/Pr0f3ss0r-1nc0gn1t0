@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-18"
+archiveRecord: true
 title: "Comprehensive Guide to Rust for Security and Privacy Researchers"
 description: "A complete guide covering memory safety, cryptography, secure coding practices, and formal verification"
 ---
 
-# Comprehensive Guide to Rust for Security and Privacy Researchers
+<span id="comprehensive-guide-to-rust-for-security-and-privacy-researchers"></span>
 
 ## Project Overview
 A comprehensive educational resource focusing on Rust's security and privacy features, designed for researchers and developers working in security-critical domains. This guide covers everything from fundamental concepts to advanced security implementations.

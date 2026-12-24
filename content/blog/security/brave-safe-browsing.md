@@ -1,9 +1,12 @@
 ---
-date: "2026-03-04"
+date: "2024-11-29"
+archiveRecord: true
 title: "Understanding Google Safe Browsing and Brave's Implementation: How It Works and Why It's Important"
 description: "A technical deep dive into Google Safe Browsing, its importance, and how browsers like Brave enhance privacy while utilizing this technology."
 tags: ["Google Safe Browsing", "Cybersecurity", "Brave Browser", "Privacy", "Web Security"]
 ---
+
+> **Disclosure.** I work at Brave. This piece was in my archive before I joined the company in December 2025.
 
 Imagine clicking a link and unwittingly downloading malware that encrypts all your files, or entering your banking credentials on what appears to be your bank's website—only to discover it's an elaborate fake. These aren't hypothetical scenarios; they're daily realities. Enter Google Safe Browsing, our guardian that silently protects billions of users from these exact threats.
 

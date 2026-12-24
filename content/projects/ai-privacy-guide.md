@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-21"
+archiveRecord: true
 title: "Comprehensive Guide to Safe and Privacy-Respecting AI Usage"
 description: "A complete guide covering self-hosted AI solutions, privacy concerns with popular AI services, best practices for safe AI usage, and practical setup instructions"
 ---
 
-# Comprehensive Guide to Safe and Privacy-Respecting AI Usage
+<span id="comprehensive-guide-to-safe-and-privacy-respecting-ai-usage"></span>
 
 ## Project Overview
 This guide aims to help users of all backgrounds understand and use AI technologies in a safe and privacy-respecting manner. We cover self-hosted AI solutions, privacy concerns with popular AI services, best practices for safe AI usage, and practical setup instructions for running your own AI models.

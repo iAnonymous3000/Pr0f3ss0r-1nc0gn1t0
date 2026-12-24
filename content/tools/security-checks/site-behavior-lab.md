@@ -1,8 +1,10 @@
 ---
 title: "Site Behavior Lab"
+seoTitle: "Site Behavior Lab in the tools directory"
 description: "Inspect website requests, cookies, and browser signals from one controlled visit"
 date: 2026-10-06T00:00:00-07:00
 draft: false
+builtByAuthor: true
 image: "/images/tools/site-behavior-lab-logo.svg"
 linkToTool: "https://sitebehavior.org/"
 statusLabels:
@@ -10,7 +12,7 @@ statusLabels:
   - "No published detector accuracy"
 ---
 
-Site Behavior Lab visits a public website in controlled Chromium and connects its findings to recorded evidence. I develop Site Behavior Lab.
+Site Behavior Lab visits a public website in controlled Chromium and connects its findings to recorded evidence. [My project notes]({{< relref "/projects/site-behavior-lab.md" >}}) explain its scope and show an example of a correction.
 
 What it offers:
 

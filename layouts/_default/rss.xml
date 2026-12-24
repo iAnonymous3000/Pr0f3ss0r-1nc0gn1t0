@@ -2,7 +2,7 @@
 {{- if .IsHome }}{{ $pctx = site }}{{ end }}
 {{- $pages := slice }}
 {{- if $.IsHome }}
-  {{- $pages = site.RegularPages }}
+  {{- $pages = where site.RegularPages "Section" "in" (slice "investigations" "blog" "research" "projects") }}
 {{- else if $.IsSection }}
   {{- $pages = $pctx.RegularPagesRecursive }}
 {{- else if gt (len $pctx.RegularPages) 0 }}
@@ -10,4 +10,5 @@
 {{- else }}
   {{- $pages = $pctx.Pages }}
 {{- end }}
+{{- $pages = sort $pages "Date" "desc" }}
 {{- partial "rss-feed.xml" (dict "page" . "pages" $pages) }}

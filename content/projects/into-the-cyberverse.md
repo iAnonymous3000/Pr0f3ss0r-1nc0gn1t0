@@ -1,42 +1,34 @@
 ---
-date: "2026-03-04"
 title: "Into the Cyberverse"
-description: "A comprehensive collection of privacy-focused tools and software alternatives"
+date: "2024-11-17"
+archiveRecord: true
+description: "My collection of privacy tools and software alternatives on AlternativeTo."
 ---
 
-# Into the Cyberverse
+<span id="into-the-cyberverse"></span>
+
+I work at Brave. The [Into the Cyberverse list on AlternativeTo](https://alternativeto.net/lists/34604/cyberverse/) reflects my own preferences, including products in categories where Brave competes.
 
 ## Project Overview
-A curated collection of 196+ privacy and security tools, designed to help users enhance their digital privacy and security. This project is rooted in authenticity and independence, offering transparent, user-focused recommendations free from commercial influence.
+
+I put this collection together for people comparing everyday software. A list can help you discover an alternative, but it cannot pick a tool for you.
 
 ## Why This Matters
-Navigating the digital privacy landscape is increasingly challenging. Many popular recommendations are shaped by sponsorships or affiliate programs, leaving users to question their credibility. Into the Cyberverse is here to change that. Our unbiased, meticulously vetted collection ensures users can trust the tools they adopt, whether they're taking their first steps toward digital privacy or seeking advanced security solutions.
+
+An app can fit one person’s needs and still be a poor choice for someone with a different device, accessibility requirement or privacy concern.
 
 ## Project Principles
-Built on three core commitments:
-- **No Sponsorship**: Recommendations are unbiased and free from commercial ties
-- **No Affiliate Links**: No financial gain influences our suggestions
-- **No Brand Deals**: Independence is at the core of every evaluation
 
-Our rigorous selection process prioritizes:
-- **Open Source**: Ensuring transparency and community oversight
-- **Active Development**: Regular updates and security enhancements
-- **Cross-Platform Availability**: Accessible to users across different devices
-- **Community Trust**: Proven reliability and positive user feedback
+I look for understandable defaults, transparent development, recent maintenance and a good fit for the platforms someone actually uses.
 
 ## Explore the Collection
-Discover trusted privacy tools and alternatives:  
-[Into the Cyberverse on AlternativeTo](https://alternativeto.net/lists/34604/cyberverse/)
+
+[Browse the original collection on AlternativeTo](https://alternativeto.net/lists/34604/cyberverse/) or read my [tools directory]({{< relref "/tools/_index.md" >}}) for individual tradeoffs and affiliations.
 
 ## Join Our Mission
-Help shape the future of privacy tools:
-- **Share Your Experience**: Submit reviews of listed tools
-- **Suggest New Tools**: Help us expand our collection
-- **Spread Privacy Awareness**: Share with those who value their digital privacy
+
+Share your experience with a tool or point out an alternative I have missed.
 
 ## Contributing
-This is a living project that grows with community input and evolving privacy needs. Whether you're a privacy enthusiast, security professional, or someone who values digital freedom, your contributions help make the internet more private and secure for everyone.
 
----
-
-*Into the Cyberverse is committed to remaining independent and user-focused, providing reliable privacy tool recommendations for everyone.*
+You can suggest a correction through the public channels on my [contact page]({{< relref "/contact/index.md" >}}).

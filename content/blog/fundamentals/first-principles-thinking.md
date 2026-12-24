@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-11-13"
+archiveRecord: true
 title: "First Principles Thinking: From Foundational Truths to Revolutionary Solutions"
 description: "Master the art of first principles thinking to break down complex problems, challenge assumptions, and build innovative solutions from the ground up. Learn how security experts and innovators use this powerful mental model."
 tags:

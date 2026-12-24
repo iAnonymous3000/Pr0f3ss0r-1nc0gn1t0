@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-21"
+archiveRecord: true
 title: "Comprehensive Cryptocurrency Wallet OpSec Guide"
 description: "A comprehensive guide offering best practices for securing your cryptocurrency wallets through robust operational security (OpSec) measures"
 ---
 
-# Comprehensive Cryptocurrency Wallet OpSec Guide
+<span id="comprehensive-cryptocurrency-wallet-opsec-guide"></span>
 
 ## Project Overview
 This guide provides detailed operational security practices for protecting cryptocurrency wallets and assets. From basic wallet security to advanced protection strategies, we cover essential measures for safeguarding your digital assets through proper OpSec procedures.

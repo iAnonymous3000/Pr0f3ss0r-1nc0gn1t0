@@ -23,10 +23,7 @@
   {{- $author = printf "%s (%s)" $authorEmail $authorName }}
 {{- end }}
 
-{{- $languageCode := site.Language.LanguageCode | default site.Language.Lang | default "en-us" }}
-{{- if ge hugo.Version "0.150.0" }}
-  {{- $languageCode = site.Language.Locale | default $languageCode }}
-{{- end }}
+{{- $languageCode := site.Language.Locale | default site.Language.Lang | default "en-us" }}
 
 {{- /* RSS permits date-free feeds. Do not emit build, file, or modification times. */}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
@@ -46,16 +43,26 @@
         {{- /* Configuration limits these values to explicit publication front matter. */}}
         {{- $published := .PublishDate }}
         {{- if $published.IsZero }}{{ $published = .Date }}{{ end }}
+        {{- $affiliation := partial "affiliation.html" . }}
         <item>
           <title>{{ .Title }}</title>
           <link>{{ .Permalink }}</link>
           <guid isPermaLink="true">{{ .Permalink }}</guid>
-          {{- if not $published.IsZero }}<pubDate>{{ $published.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>{{ end }}
+          {{- if and (not $published.IsZero) (not .Params.archiveRecord) }}<pubDate>{{ $published.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>{{ end }}
           {{- with $author }}<author>{{ . }}</author>{{ end }}
-          {{- with $authorName }}<dc:creator>{{ . }}</dc:creator>{{ end }}
-          <description>{{ with .Description }}{{ . | transform.HTMLEscape | safeHTML }}{{ else }}{{ .Summary | transform.HTMLEscape | safeHTML }}{{ end }}</description>
+          {{- if .Params.paperAuthors }}
+            {{- range .Params.paperAuthors }}<dc:creator>{{ . }}</dc:creator>{{ end }}
+          {{- else }}
+            {{- with $authorName }}<dc:creator>{{ . }}</dc:creator>{{ end }}
+          {{- end }}
+          <description>{{ if .Params.archiveRecord }}In the archive by {{ .Date.Format "January 2006" }}. {{ end }}{{ with $affiliation }}{{ . | plainify | strings.TrimSpace | transform.HTMLEscape | safeHTML }} {{ end }}{{ with .Description }}{{ . | transform.HTMLEscape | safeHTML }}{{ else }}{{ .Summary | transform.HTMLEscape | safeHTML }}{{ end }}</description>
           {{- if site.Params.ShowFullTextinRSS }}
-          <content:encoded>{{ printf "<![CDATA[%s]]>" (replace .Content "]]>" "]]]]><![CDATA[>") | safeHTML }}</content:encoded>
+          {{- /* Directory pages get the note from their layout. Project prose already includes it. */}}
+          {{- $body := .Content }}
+          {{- if and $affiliation (eq .Section "tools") }}
+            {{- $body = printf "%s%s" $affiliation $body }}
+          {{- end }}
+          <content:encoded>{{ printf "<![CDATA[%s]]>" (replace $body "]]>" "]]]]><![CDATA[>") | safeHTML }}</content:encoded>
           {{- end }}
         </item>
       {{- end }}

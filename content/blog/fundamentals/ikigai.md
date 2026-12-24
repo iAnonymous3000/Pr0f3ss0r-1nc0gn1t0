@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-11-24"
+archiveRecord: true
 title: "Ikigai: Finding Your Purpose and Living a Fulfilled Life"
 description: "Discover how to apply the ancient Japanese concept of Ikigai to find meaning at the intersection of passion, profession, mission, and vocation. Learn practical steps to identify and live your purpose."
 tags: ["personal development", "philosophy", "life purpose", "happiness", "career", "self-discovery", "Japanese culture", "mindfulness", "well-being", "work-life balance"]

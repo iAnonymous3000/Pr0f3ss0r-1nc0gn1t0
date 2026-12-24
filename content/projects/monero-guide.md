@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-21"
+archiveRecord: true
 title: "A Beginner's Guide to Monero"
 description: "A comprehensive introduction to Monero, covering wallet setup, acquiring XMR, secure transactions, and privacy features of this privacy-focused cryptocurrency"
 ---
 
-# A Beginner's Guide to Monero
+<span id="a-beginners-guide-to-monero"></span>
 
 ## Project Overview
 This guide provides a complete introduction to Monero (XMR), a privacy-focused cryptocurrency that enables secure, untraceable transactions. We cover everything from basic setup to advanced features, helping newcomers understand and effectively use Monero's privacy-preserving technology.

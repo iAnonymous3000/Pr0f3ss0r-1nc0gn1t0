@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="0.95" fill="#80dcc0" opacity=".35"/>
+    </pattern>
+    <linearGradient id="top" x2=".8" y2="1">
+      <stop stop-color="#266456"/>
+      <stop offset="1" stop-color="#173e37"/>
+    </linearGradient>
+    <g id="page">
+      <path d="m43 102 124-70 105 58v14l-125 71-104-59z" fill="#11362e"/>
+      <path d="m43 102 104 59 125-71m-125 71v14" />
+      <path d="m54 116 13 7m8 5 4 2"/>
+    </g>
+  </defs>
+  <path d="M0 0h320v280H0z" fill="url(#dots)"/>
+  <g stroke="#63b69c" stroke-width="1.2">
+    <path d="m16 126 131-76 149 83m-272 60 122 70 151-86" opacity=".65" stroke-dasharray="3 5"/>
+    <use href="#page" y="68" opacity=".7"/>
+    <use href="#page" y="34"/>
+    <use href="#page" stroke="#86dec2"/>
+    <path d="m43 102 124-70 105 58-125 71z" fill="url(#top)" stroke="#a6f3d6"/>
+  </g>
+  <g transform="matrix(.9 .51 .9 -.51 66 100)" stroke-width="3" stroke="#9ce7ca">
+    <path d="M3 12h9m0 16h15m0 17h4m6 0h8M3 62h12m5 0h6M3 79h10m5 0h10M3 96h8m6 0h12"/>
+    <path d="M18 12h18m-4 16h36m-18 17h25M31 62h22m-20 17h38M34 96h8" opacity=".48"/>
+    <path d="M4 29h2m-2 16h16" stroke="#fbc681"/>
+  </g>
+  <g stroke="#fbc681" stroke-width="1.6">
+    <path d="m245 118 41-24V49m-70 119 66-37m-60 69 65-37"/>
+    <g fill="#fbc681"><circle cx="286" cy="49" r="3"/><circle cx="282" cy="131" r="3"/><circle cx="287" cy="163" r="3"/></g>
+  </g>
+</svg>

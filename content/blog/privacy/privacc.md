@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-12-04"
+archiveRecord: true
 title: "Reclaiming Our Digital Freedom: Why I Joined the Privacy Acceleration Movement"
 description: "A personal journey into the Privacy Acceleration movement and why digital privacy matters more than ever in our interconnected world."
 tags: ["privacy", "digital rights", "technology", "surveillance", "data protection", "privacy acceleration", "digital freedom", "priv/acc"]

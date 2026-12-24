@@ -3,6 +3,7 @@ title: "Brave VPN"
 description: "Simple VPN from Brave designed for users already in its ecosystem"
 date: 2026-04-20T07:00:00-07:00
 draft: false
+braveProduct: true
 image: "/images/tools/bravevpn-logo.jpg"
 linkToTool: "https://brave.com/firewall-vpn/"
 weight: 40

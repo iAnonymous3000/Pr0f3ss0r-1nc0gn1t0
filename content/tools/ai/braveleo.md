@@ -3,6 +3,7 @@ title: "Brave Leo"
 description: "Privacy-preserving AI assistant from Brave"
 date: 2024-10-23T13:13:01-04:00
 draft: false
+braveProduct: true
 image: "/images/tools/brave-icon.png"
 linkToTool: "https://brave.com/leo"
 ---

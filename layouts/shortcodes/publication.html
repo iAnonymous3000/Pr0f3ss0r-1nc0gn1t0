@@ -1,0 +1,5 @@
+{{- with site.GetPage (printf "/research/%s" (.Get 0)) -}}
+<h3 id="{{ .Title | anchorize }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<p>{{ .Description }}</p>
+{{ .Content }}
+{{- else }}{{ errorf "Missing publication at %s" .Position }}{{ end -}}

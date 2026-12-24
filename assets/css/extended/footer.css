@@ -1,7 +1,12 @@
-.footer {
-    overflow-wrap: anywhere;
-}
-
-.footer span:last-child {
-    white-space: normal;
+.site-footer { border-top: 1px solid var(--border); color: var(--secondary); }
+.footer-inner { justify-content: space-between; padding-block: 1.6rem 2rem; gap: .75rem; }
+.footer-inner nav, .site-footer .social-icons { display: flex; flex-wrap: wrap; }
+.footer-inner nav { gap: 0 1.25rem; font-size: .96rem; }
+.site-footer .social-icons a { padding: 11px; color: var(--content); }
+.site-footer .social-icons svg { width: 22px; height: 22px; }
+.site-footer small { width: 100%; font-size: .85rem; }
+.site-footer small a { color: inherit; }
+@media (max-width: 700px) {
+    .site-footer .social-icons { margin-left: -11px; }
+    .footer-inner nav { gap: 0 1rem; }
 }

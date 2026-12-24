@@ -1,0 +1,19 @@
+{{- /* Head metadata and list rendering must paginate the very same collection. */ -}}
+{{- $pages := union .RegularPages .Sections -}}
+{{- $count := 0 -}}
+{{- if and .IsSection (eq .FirstSection.RelPermalink .RelPermalink) -}}
+  {{- if eq .Section "blog" -}}
+    {{- $pages = .RegularPagesRecursive.ByDate.Reverse -}}
+    {{- $count = 24 -}}
+  {{- else if in (slice "projects" "research") .Section -}}
+    {{- /* Featured records are linked in the introduction. List the archive once. */ -}}
+    {{- $pages = where .RegularPages "Params.recordtype" "eq" nil -}}
+  {{- end -}}
+{{- end -}}
+{{- $pager := false -}}
+{{- if $count -}}
+  {{- $pager = .Paginate $pages $count -}}
+{{- else -}}
+  {{- $pager = .Paginate $pages -}}
+{{- end -}}
+{{- return $pager -}}

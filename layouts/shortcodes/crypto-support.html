@@ -1,0 +1,4 @@
+{{- /* Keep payment destinations out of rendered content until the owner verifies both pairs. */ -}}
+{{- if .Page.Params.showCryptoSupport -}}
+  {{- .Page.RenderString (dict "display" "block") .Inner -}}
+{{- end -}}

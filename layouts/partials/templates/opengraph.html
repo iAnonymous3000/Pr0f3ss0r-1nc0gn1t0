@@ -1,6 +1,6 @@
 <meta property="og:title" content="{{ partial "seo/title.html" . }}" />
 <meta property="og:description" content="{{ partial "seo/description.html" . }}" />
-<meta property="og:type" content="{{ if and .IsPage (in (slice "blog" "research" "chess") .Section) }}article{{ else }}website{{ end }}" />
+<meta property="og:type" content="{{ if and .IsPage (not .Params.doi) (in (slice "blog" "research" "chess" "investigations") .Section) }}article{{ else }}website{{ end }}" />
 <meta property="og:url" content="{{ partial "seo/current-url.html" . }}" />
 {{- if .Params.cover.image -}}
 {{- if (ne .Params.cover.relative true) }}
@@ -24,10 +24,10 @@
 {{- end -}}
 {{- end }}
 
-{{- if and .IsPage (in (slice "blog" "research" "chess") .Section) }}
+{{- if and .IsPage (not .Params.doi) (in (slice "blog" "research" "chess" "investigations") .Section) }}
 {{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
 <meta property="article:section" content="{{ .Section }}" />
-{{ with .PublishDate }}<meta property="article:published_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }} />{{ end }}
+{{ if not .Params.archiveRecord }}{{ with .PublishDate }}<meta property="article:published_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }} />{{ end }}{{ end }}
 {{- end -}}
 
 {{- with .Params.audio }}<meta property="og:audio" content="{{ . }}" />{{ end }}

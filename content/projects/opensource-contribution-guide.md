@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-20"
+archiveRecord: true
 title: "Contributing to Open-Source Projects"
 description: "A step-by-step guide for beginners to learn, contribute, and thrive in the opensource community"
 ---
 
-# Contributing to Open-Source Projects
+<span id="contributing-to-open-source-projects"></span>
 
 ## Project Overview
 A comprehensive guide for contributing to open-source projects, designed to help both newcomers and experienced developers make meaningful contributions to the open-source community. This step-by-step guide covers everything from basic concepts to advanced collaboration techniques.

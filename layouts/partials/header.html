@@ -1,0 +1,61 @@
+{{- /* theme.js */}}
+{{- if not site.Params.disableThemeToggle }}
+{{- $theme := resources.Get "js/theme.js" | resources.Minify }}
+{{- if not site.Params.assets.disableFingerprinting }}
+{{- $theme_js := (slice $theme) | resources.Concat "assets/js/theme.js" | fingerprint }}
+<script crossorigin="anonymous" src="{{ $theme_js.RelPermalink }}" integrity="{{ $theme_js.Data.Integrity }}"></script>
+{{- else }}
+{{- $theme_js := (slice $theme) | resources.Concat "assets/js/theme.js" }}
+<script crossorigin="anonymous" src="{{ $theme_js.RelPermalink }}"></script>
+{{- end }}
+{{- end }}
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  {{- if and .IsPage (ne .Layout "archives") (ne .Layout "search") }}
+  <div id="progressBar"></div>
+  {{- end }}
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>
+      <img src="{{ site.Params.label.icon | relURL }}" width="33" height="33" alt="">
+      {{ site.Params.label.text }}
+    </a>
+    {{- if not site.Params.disableThemeToggle }}
+    <button hidden type="button" id="theme-toggle" accesskey="t" aria-label="Toggle dark theme" title="Toggle dark theme (Alt + T)">
+      <svg aria-hidden="true" id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg aria-hidden="true" id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+    </button>
+    {{- end }}
+    <button type="button" class="menu-toggle" id="menu-toggle" hidden aria-expanded="false" aria-controls="primary-links">
+      Menu
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4h14M1 8h14M1 12h14"/></svg>
+    </button>
+    <ul id="primary-links">
+      {{- range site.Menus.main }}
+      {{- $same := eq $.RelPermalink .URL }}
+      <li><a href="{{ .URL }}"{{ if $same }} aria-current="page"{{ else if eq $.Section .Identifier }} aria-current="location"{{ end }}{{ if eq .Identifier "search" }} accesskey="/"{{ end }}>
+        {{- if eq .Identifier "search" -}}
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.25"/><path d="m15.5 15.5 6 6"/></svg>
+        <span class="search-label">{{ .Name }}</span>
+        {{- else }}{{ .Name }}{{ end -}}
+      </a></li>
+      {{- end }}
+    </ul>
+  </nav>
+</header>

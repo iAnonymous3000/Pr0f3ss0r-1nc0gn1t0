@@ -1,9 +1,12 @@
 ---
-date: "2026-03-04"
+date: "2025-01-15"
+archiveRecord: true
 title: "Comparing Browser Engine Security: Chromium, Gecko, WebKit"
 description: "A deep-dive into multi-process sandboxing, exploit mitigations, memory safety, extension security, and specialized hardened Chromium forks like Vanadium (for GrapheneOS) and Trivalent (for desktop Linux)."
 tags: ["security", "browsers", "chromium", "firefox", "webkit", "vanadium", "trivalent", "grapheneos", "sandboxing", "exploit-mitigation", "site-isolation", "memory-safety", "multi-process", "browser-security", "hardened_malloc", "rlbox"]
 ---
+
+> **Disclosure.** I work at Brave. This piece was in my archive before I joined the company in December 2025.
 
 Web browsers are our primary gateway to the internet—and a significant magnet for exploits. Attackers target browsers in search of remote code execution, credential theft, or advanced side-channel leaks. In response, modern browsers incorporate multi-process architectures, robust sandboxes, memory-safe rewrites, and rapid patch cycles. 
 

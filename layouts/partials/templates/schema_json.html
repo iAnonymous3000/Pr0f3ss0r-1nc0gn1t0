@@ -20,9 +20,11 @@
   "@id" $personID
   "name" $authorName
   "url" $aboutURL
-  "description" "Program Manager at Brave; cybersecurity and privacy researcher."
+  "description" "Program Manager at Brave and cybersecurity and privacy researcher."
+  "alternateName" (slice "ProfIncognito" "iAnonymous3000")
   "jobTitle" "Program Manager"
-  "worksFor" (dict "@type" "Organization" "name" "Brave")
+  "worksFor" (dict "@type" "Organization" "name" "Brave" "url" "https://brave.com/")
+  "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "Northeastern University")
   "sameAs" $sameAs -}}
 {{- $authorRef := dict "@type" "Person" "@id" $personID "name" $authorName "url" $aboutURL -}}
 {{- $websiteRef := dict "@id" $websiteID -}}
@@ -44,7 +46,7 @@
 {{- else if or .IsPage .IsSection (eq .Kind "taxonomy") (eq .Kind "term") -}}
   {{- /* A directory entry or profile is not an article or a product review. */ -}}
   {{- $pageType := "WebPage" -}}
-  {{- $isArticle := and .IsPage (in (slice "blog" "research" "chess") .Section) -}}
+  {{- $isArticle := and .IsPage (not .Params.doi) (in (slice "blog" "research" "chess" "investigations") .Section) -}}
   {{- if eq $canonical $aboutURL -}}
     {{- $pageType = "ProfilePage" -}}
   {{- else if or .IsSection (eq .Kind "taxonomy") (eq .Kind "term") -}}
@@ -74,6 +76,30 @@
 
   {{- if eq $pageType "ProfilePage" -}}
     {{- $document = merge $document (dict "mainEntity" $person) -}}
+  {{- else if .Params.doi -}}
+    {{- $authors := slice -}}
+    {{- range .Params.paperAuthors -}}
+      {{- if eq . $authorName -}}
+        {{- $authors = $authors | append $authorRef -}}
+      {{- else -}}
+        {{- $authors = $authors | append (dict "@type" "Person" "name" .) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $doiURL := printf "https://doi.org/%s" .Params.doi -}}
+    {{- $paper := dict
+        "@type" "ScholarlyArticle" "@id" $doiURL "url" $doiURL "identifier" .Params.doi
+        "name" .Title "headline" .Title "author" $authors "datePublished" .Params.paperDate
+        "isPartOf" (dict "@type" "CreativeWork" "name" .Params.proceedingsTitle)
+        "pageStart" (index .Params.paperPages 0) "pageEnd" (index .Params.paperPages 1) -}}
+    {{- $document = merge $document (dict "mainEntity" $paper) -}}
+  {{- else if and .IsPage (eq .Section "projects") -}}
+    {{- /* Authorship of the written profile does not confer ownership of a project. */ -}}
+    {{- $document = merge $document (dict "author" $authorRef) -}}
+    {{- with .Params.codeRepository -}}
+      {{- $document = merge $document (dict "mainEntity" (dict
+          "@type" "SoftwareSourceCode" "@id" . "codeRepository" . "url" .
+          "name" $.Title "author" $authorRef)) -}}
+    {{- end -}}
   {{- else if $isArticle -}}
     {{- $authors := slice -}}
     {{- $names := .Params.author | default $authorName -}}
@@ -97,7 +123,7 @@
     {{- /* Publication dates never fall back to Git, filesystem or update times. */ -}}
     {{- $published := .PublishDate -}}
     {{- if $published.IsZero -}}{{- $published = .Date -}}{{- end -}}
-    {{- if not $published.IsZero -}}
+    {{- if and (not .Params.archiveRecord) (not $published.IsZero) -}}
       {{- $document = merge $document (dict "datePublished" ($published.Format "2006-01-02T15:04:05Z07:00")) -}}
     {{- end -}}
     {{- with .Params.cover.image -}}

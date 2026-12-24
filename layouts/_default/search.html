@@ -1,0 +1,16 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <p class="post-description">{{ .Description }}</p>
+</header>
+<div id="searchbox" data-index="{{ "index.json" | relURL }}">
+  <label for="searchInput" class="tools-sr-only">Search this site</label>
+  <input id="searchInput" placeholder="{{ .Params.placeholder }}" type="search" autocomplete="off"
+         spellcheck="false" maxlength="512" aria-describedby="searchHelp" aria-controls="searchResults">
+  <p id="searchHelp">Search runs in your browser. Use the arrow keys to move between results and Escape to clear.</p>
+  <p id="searchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+  <ul id="searchResults" aria-label="Search results"></ul>
+  <noscript>Search needs JavaScript. Browse <a href="{{ "projects/" | relURL }}">Projects</a>,
+    <a href="{{ "investigations/" | relURL }}">Investigations</a> or <a href="{{ "research/" | relURL }}">Research</a>.</noscript>
+</div>
+{{- end }}

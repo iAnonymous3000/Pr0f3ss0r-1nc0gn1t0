@@ -2,10 +2,14 @@
 date: "2026-06-22"
 title: "Contact"
 description: "Public questions and private disclosure channels"
+hideMeta: true
+showPostNavLinks: false
 ---
 
-# Contact
-I do not publish a public direct-messaging channel here, and I am not accepting meeting requests or public calendar bookings through this site. For non-sensitive public questions, tag me on 𝕏. For private tips or project-specific security reports, use the disclosure options below.
+<span id="contact"></span>
+For public questions, tag me on 𝕏. For private tips or project security reports, use the disclosure options below. I do not accept meeting requests, direct messages or calendar bookings through this site.
+
+For a byline or event program, you can use my [short bio]({{< relref "/about/index.md" >}}#short-bio) and [talks]({{< relref "/about/index.md" >}}#selected-talks) without contacting me.
 
 ## 𝕏 Mentions (Public Questions)
 For non-sensitive security, privacy, or general questions about my work, tag me publicly on 𝕏:
@@ -29,12 +33,7 @@ Appropriate for:
 - Anonymous feedback on projects/initiatives
 - Sensitive disclosures
 
-Key Features:
-- Anonymity
-- End-to-end encryption
-- Tor-friendly
-- No tracking
-- One-way communication channel
+I use this as a one-way channel for tips. Please leave out identifying information you do not need to share.
 
 ## Security Reports & Disclosures
 

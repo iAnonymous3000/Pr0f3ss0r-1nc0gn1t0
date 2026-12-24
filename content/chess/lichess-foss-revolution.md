@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-11-14"
+archiveRecord: true
 title: "Lichess: The Open Source Revolution in Chess"
 draft: false
 tags: ["lichess", "open-source", "chess", "programming", "scala", "privacy", "community"]
@@ -7,7 +8,7 @@ chess_category: "platform"
 description: "A deep dive into the world's largest open-source chess platform, its impact, and how you can contribute to its future"
 ---
 
-# Lichess: How the Open Source Community is Revolutionizing Chess
+<span id="lichess-how-the-open-source-community-is-revolutionizing-chess"></span>
 
 _A deep dive into the world's most popular open-source chess platform, its impact, and how you can be part of its future._
 

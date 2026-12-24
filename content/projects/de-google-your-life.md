@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-18"
+archiveRecord: true
 title: "De-Google Your Life: Top Alternatives"
 description: "A comprehensive guide to reducing Google dependency while maintaining productivity"
 ---
 
-# De-Google Your Life: Top Alternatives
+<span id="de-google-your-life-top-alternatives"></span>
 
 ## Project Overview
 Welcome to the ultimate guide for reducing your dependence on Google while maintaining productivity and functionality. This carefully curated collection of 62+ privacy-respecting alternatives helps users transition away from Google services without sacrificing essential features or convenience.

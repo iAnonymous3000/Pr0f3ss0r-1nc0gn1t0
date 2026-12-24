@@ -1,0 +1,7 @@
+<div class="social-icons">
+  {{- range site.Params.socialIcons }}
+  <a href="{{ if eq .name "rss" }}{{ .url | relURL }}{{ else }}{{ .url }}{{ end }}" rel="{{ if eq .name "rss" }}alternate{{ else }}me noopener noreferrer{{ end }}" aria-label="{{ .title }}" title="{{ .title }}">
+    {{ partial "svg.html" . }}
+  </a>
+  {{- end }}
+</div>

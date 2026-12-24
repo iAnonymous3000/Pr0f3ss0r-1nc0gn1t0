@@ -34,6 +34,10 @@
   {{- end }}
 </header>
 
+{{- if and $isRoot .Content }}
+  <div class="post-content tools-intro">{{ .Content }}</div>
+{{- end }}
+
 {{- if gt $toolCount 0 }}
   <section class="tools-filter" aria-label="Tool finder" data-tools-filter-root>
     <label class="tools-filter-label" for="tools-filter-input">Find tools</label>
@@ -123,16 +127,6 @@
       </aside>
 
       <div class="tools-content">
-        {{- if .Content }}
-          <div class="post-content tools-intro">
-            {{- if not (.Param "disableAnchoredHeadings") }}
-              {{- partial "anchored_headings.html" .Content -}}
-            {{- else }}
-              {{ .Content }}
-            {{- end }}
-          </div>
-        {{- end }}
-
         {{- range $sections }}
           {{- $groupRegularPages := where .RegularPages "Params.hideFromToolsCards" "ne" true -}}
           {{- $groupWeightedPages := where $groupRegularPages "Weight" "gt" 0 -}}

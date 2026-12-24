@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-11-26"
+archiveRecord: true
 title: "Decentralized Identity Research: A Comprehensive Analysis"
 description: "Notes from my work leading the NEU Blockchain Club's collaborative project with Superscrypt on decentralized identity."
 tags:
@@ -21,11 +22,11 @@ This comprehensive analysis delves into the state of decentralized identity syst
 
 ## Research Context
 
-As the research lead for the NEU Blockchain Club's collaborative project with Superscrypt—a crypto-native venture capital firm focused on infrastructure and emerging use cases in Web3—we embarked on an extensive investigation into decentralized identity systems.
+I led research for the NEU Blockchain Club’s collaboration with Superscrypt. Together we undertook an extensive investigation into decentralized identity systems.
 
 Superscrypt's mission to onboard the next wave of builders and users into Web3 aligned seamlessly with our research focus on identity and credentials.
 
-Our multidisciplinary team, comprising members Shaan, Maria, Lin, Arshia, and collaborative inputs from Andy, conducted a thorough examination of the digital identity landscape. We analyzed the shift from Web2 to Web3 paradigms, exploring how decentralized technologies can redefine identity management.
+I worked with Shaan, Maria, Lin and Arshia on this project, with input from Andy. We analyzed the shift from Web2 to Web3 paradigms, exploring how decentralized technologies can redefine identity management.
 
 
 ## Executive Summary

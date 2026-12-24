@@ -1,0 +1,12 @@
+{{- /* One occurrence per author in publisher order. The citation describes the paper,
+       not when a page was written or a record was added to a publisher's index. */ -}}
+<meta name="citation_title" content="{{ .Title }}">
+{{- range .Params.paperAuthors }}
+<meta name="author" content="{{ . }}">
+<meta name="citation_author" content="{{ . }}">
+{{- end }}
+<meta name="citation_doi" content="{{ .Params.doi }}">
+<meta name="citation_publication_date" content="{{ replace .Params.paperDate "-" "/" }}">
+<meta name="citation_conference_title" content="{{ .Params.proceedingsTitle }}">
+<meta name="citation_firstpage" content="{{ index .Params.paperPages 0 }}">
+<meta name="citation_lastpage" content="{{ index .Params.paperPages 1 }}">

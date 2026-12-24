@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-12-17"
+archiveRecord: true
 title: "Inside the Signal Protocol’s Security Architecture: A Technical Deep Dive"
 description: "A comprehensive, technical exploration of the Signal Protocol’s cryptographic underpinnings, including PQXDH for post-quantum resistance, formal verification references, performance benchmarks, secure memory management best practices, and additional considerations such as user verification, multi-device security, ephemeral messaging, reproducible builds, and future standards."
 tags: ["Signal Protocol", "cryptography", "end-to-end encryption", "security", "Double Ratchet", "X3DH", "PQXDH", "metadata minimization", "secure messaging", "quantum resistance", "ProVerif", "Tamarin", "MLS", "ephemeral messages", "user verification"]

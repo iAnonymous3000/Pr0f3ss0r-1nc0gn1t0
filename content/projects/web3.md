@@ -1,11 +1,18 @@
 ---
-date: "2026-03-04"
+date: "2024-11-25"
+archiveRecord: true
 
 title: "Setting Up a Decentralized Web Presence: A Complete Guide"
 description: "Learn how to create a fully decentralized website using Cloudflare Web3 Gateways and Unstoppable Domains, with step-by-step instructions for building a resilient and censorship-resistant web presence."
 tags: ["decentralized-web", "web3", "cloudflare", "unstoppable-domains", "ipfs", "blockchain"]
 
 ---
+
+> **Disclosure.** I work at Brave. This piece was in my archive before I joined the company in December 2025.
+
+<span id="conclusion"></span>
+
+> **Archive note.** This walkthrough records a setup from 2024. Wallets, name resolution and hosting services have changed since then. Check the current documentation of each provider before relying on the steps or approving any transaction.
 
 Building a decentralized web presence is more than just following a trend—it's about reclaiming control over your digital identity, ensuring your content is always accessible, and embracing the future of the internet. In this comprehensive guide, we'll walk you through the process of creating a decentralized website using Cloudflare Web3 Gateways and Unstoppable Domains. Let's embark on this journey to a more open and resilient web.
 
@@ -33,11 +40,11 @@ This architecture ensures your content remains accessible through multiple pathw
 
 Before starting, make sure you have the following:
 
-- **Brave Browser**: [Download here](https://brave.com). Brave comes with a built-in wallet, ideal for Web3 interactions.
+- **Brave Browser**: [Download here](https://brave.com). This walkthrough uses Brave’s built-in wallet.
 - **Ethereum (ETH)**: You'll need some ETH in your wallet to purchase a domain.
 - **Cloudflare Account**: Sign up at [Cloudflare](https://dash.cloudflare.com/sign-up).
 - **Website Content**: Have your site's content ready to deploy.
-- **IPFS Desktop or Command-Line Tool**: [Download IPFS](https://ipfs.io/#install) to upload your content to the network.
+- **IPFS software**. Install [IPFS Desktop](https://docs.ipfs.tech/install/ipfs-desktop/) or the [Kubo command-line tool](https://docs.ipfs.tech/install/command-line/) to upload your content to the network.
 
 > **Tip:** Accessing `.crypto` domains directly requires a Web3-enabled browser like Brave or a browser extension that supports Unstoppable Domains.
 
@@ -121,7 +128,7 @@ You have several options to host your content on IPFS:
 
 #### 1. **Using IPFS Desktop or Command-Line Tool**
 
-- **Install IPFS**: Download and install [IPFS Desktop](https://ipfs.io/#install) or the [command-line tool](https://docs.ipfs.tech/install/command-line/#official-distributions).
+- **Install IPFS**. Choose [IPFS Desktop](https://docs.ipfs.tech/install/ipfs-desktop/) or the [Kubo command-line tool](https://docs.ipfs.tech/install/command-line/).
 - **Add Your Files**:
   - For IPFS Desktop: Click on "Add to IPFS" and select your website folder.
   - For CLI:
@@ -240,16 +247,3 @@ Consider implementing advanced features to enhance your decentralized site:
 - **Cloudflare Web3 Documentation**: [developers.cloudflare.com/web3/](https://developers.cloudflare.com/web3/)
 - **IPFS Documentation**: [docs.ipfs.tech](https://docs.ipfs.tech/)
 - **Brave Wallet Guide**: [brave.com/wallet/](https://brave.com/wallet/)
-
-## Conclusion
-
-You've taken a significant step toward embracing the future of the internet by setting up a decentralized web presence. Remember:
-
-- **Secure Integration**: Brave Wallet ensures safe interactions with Web3 technologies.
-- **Multiple Access Paths**: Diversify access methods for maximum resilience.
-- **Inherent Resilience**: Decentralization offers robustness against failures and censorship.
-- **Complete Control**: You own your domain and content outright.
-
-Welcome to the new era of the web!
-
-> **Warning:** The Web3 ecosystem evolves rapidly. Always refer to the latest documentation and best practices to stay updated and maintain security.

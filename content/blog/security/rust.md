@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-12-10"
+archiveRecord: true
 
 title: "Beyond Memory Safety: Rust's Comprehensive Approach to Modern Programming"  
 tags:  

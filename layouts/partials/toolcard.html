@@ -36,6 +36,7 @@
     </div>
   </div>
 
+  {{ partial "affiliation.html" $page }}
   {{ with $page.Description }}
     <p class="tool-card-description">{{ . }}</p>
   {{ end }}

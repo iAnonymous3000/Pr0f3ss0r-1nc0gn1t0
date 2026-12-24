@@ -5,6 +5,6 @@ layout: "search"
 robotsNoIndex: true
 sitemap:
   disable: true
-description: "Find articles and resources across privacy, security, and chess topics"
-placeholder: "Search the archives..."
+description: "Search my projects, investigations, publications, writing and tools directory."
+placeholder: "Try Trace, a paper title or a DOI"
 ---

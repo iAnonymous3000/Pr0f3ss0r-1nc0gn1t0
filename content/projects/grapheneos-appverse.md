@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-17"
+archiveRecord: true
 title: "GrapheneOS AppVerse"
 description: "Curated privacy-respecting apps for new GrapheneOS users"
 ---
 
-# GrapheneOS AppVerse
+<span id="grapheneos-appverse"></span>
 
 ## Project Overview
 A comprehensive collection of 78+ privacy-respecting applications specifically curated for GrapheneOS users. This project aims to help new users transition smoothly to GrapheneOS by providing them with trusted, privacy-focused alternatives to common applications.

@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-11-20"
+archiveRecord: true
 title: "The Ultimate Guide to Chess Movies & Shows"
 draft: false
 tags: ["chess", "movies", "tv-shows", "entertainment", "documentary", "drama", "biography"]
@@ -7,7 +8,7 @@ chess_category: "culture"
 description: "A comprehensive guide to the best chess-themed movies and TV shows, from gripping dramas to insightful documentaries"
 ---
 
-# The Ultimate Guide to Chess in Cinema and Television
+<span id="the-ultimate-guide-to-chess-in-cinema-and-television"></span>
 
 Chess, the timeless game of strategy and intellect, has long fascinated filmmakers and audiences around the world. From intense tournament showdowns to metaphoric battles reflecting life's complexities, chess has served as both a central theme and a powerful symbol in cinema and television. Here's an updated and curated list of must-watch chess-themed movies and TV shows that capture the drama, intensity, and beauty of the royal game.
 

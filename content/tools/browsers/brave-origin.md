@@ -3,6 +3,7 @@ title: "Brave Origin"
 description: "Minimalist Brave browser with Shields; paid except on Linux"
 date: 2026-10-06T18:00:00-07:00
 draft: false
+braveProduct: true
 # Official app icon from Brave Origin 154.1.96.61, Contents/Resources/app.icns.
 image: "/images/tools/brave-origin-logo.png"
 linkToTool: "https://brave.com/origin/"
@@ -25,7 +26,5 @@ Brave documents removal of the daily usage ping, crash logs, and privacy-preserv
 Origin is available through a one-time US$59.99 purchase covering both options across your devices, subject to activation rate limits. It is free on Linux. Regular Brave remains free and supported, and many unwanted features can also be hidden or disabled there without buying Origin.
 
 Origin is a fit for a simpler Brave setup. It does not provide anonymity, and the standalone app excludes Brave's Tor-window feature.
-
-**Disclosure:** I work at Brave.
 
 Sources: [Brave Origin](https://brave.com/origin/), [official feature and platform guide](https://support.brave.app/hc/en-us/articles/38561489788173-What-is-Brave-Origin), and [browser privacy policy](https://brave.com/privacy/browser/).

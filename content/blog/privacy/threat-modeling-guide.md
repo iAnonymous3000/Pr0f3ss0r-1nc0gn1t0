@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2025-01-19"
+archiveRecord: true
 title: "Personal Digital Threat Modeling: A Practical Guide to OPSEC for Everyone"
 description: "A comprehensive guide to understanding and implementing personal digital threat modeling and operational security (OPSEC). Learn how to identify your digital assets, assess potential threats, and develop practical strategies to protect yourself."
 tags: [opsec, threat-modeling]

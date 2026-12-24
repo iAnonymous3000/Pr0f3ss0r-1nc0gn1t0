@@ -6,4 +6,4 @@ draft: false
 weight: 10
 ---
 
-Explore our recommended web browsers that prioritize privacy, security hardening, and sane defaults while browsing the internet.
+**I work at Brave.** I look for built-in tracking protection, compatibility and usable defaults for everyday browsing. For anonymity, consider the separate design goals of [Tor Browser](https://www.torproject.org/).

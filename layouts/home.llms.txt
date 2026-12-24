@@ -1,0 +1,48 @@
+{{- /* A small human-readable index. All destinations come from published pages. */ -}}
+{{- $about := site.GetPage "/about" -}}
+{{- $aboutURL := partial "seo/canonical.html" $about -}}
+# {{ site.Params.author }}
+
+> {{ $about.Description }}
+
+## Profile
+
+- [About {{ site.Params.author }}]({{ $aboutURL }}): {{ site.Params.label.text }} on the web and {{ site.Params.githubUsername }} on GitHub and X.
+{{ range site.Params.schema.sameAs -}}
+{{ if strings.HasPrefix . "https://orcid.org/" -}}
+- [ORCID]({{ . }})
+{{ end -}}
+{{ end -}}
+- [Work and disclosures]({{ $aboutURL }}#work-and-research)
+- [Teaching and community]({{ $aboutURL }}#teaching-and-community)
+- [Selected talks]({{ $aboutURL }}#selected-talks)
+- [Reporting, public exchanges and acknowledgements]({{ $aboutURL }}#selected-coverage-and-acknowledgements)
+
+## Investigations
+
+{{ range (site.GetPage "/investigations").RegularPages -}}
+- [{{ .Title }}]({{ partial "seo/canonical.html" . }}){{ with .Params.eventMonth }} ({{ . }}){{ end }}: {{ .Params.summary | default .Description | plainify | htmlUnescape }}
+{{ end }}
+## Software and open-source contributions
+
+{{ with site.GetPage "/projects" -}}
+- [Projects, documentation and contributions]({{ partial "seo/canonical.html" . }})
+{{ range where .RegularPages.ByTitle "Params.recordtype" "in" (slice "software" "contribution") -}}
+- [{{ .Title }}]({{ partial "seo/canonical.html" . }}): {{ .Description }}{{ with .Params.codeRepository }} [Source]({{ . }}){{ end }}
+{{ end -}}
+{{ end }}
+## Publications
+
+{{ with site.GetPage "/research" -}}
+- [Research, publication records and research support]({{ partial "seo/canonical.html" . }})
+{{ range where .RegularPages.ByTitle "Params.recordtype" "eq" "paper" -}}
+- [{{ .Title }}]({{ partial "seo/canonical.html" . }}): {{ delimit .Params.paperAuthors ", " }}. {{ .Params.venue }}. Published {{ .Params.paperDate }}. [DOI {{ .Params.doi }}](https://doi.org/{{ .Params.doi }})
+{{ end -}}
+{{ end }}
+## More
+
+{{ range slice "/blog" "/tools" "/contact" -}}
+{{ with site.GetPage . -}}
+- [{{ .Title }}]({{ partial "seo/canonical.html" . }}): {{ .Description }}
+{{ end -}}
+{{ end -}}

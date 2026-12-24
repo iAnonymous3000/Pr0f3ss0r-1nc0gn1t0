@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-21"
+archiveRecord: true
 title: "Securing Your Google Account"
 description: "A comprehensive guide to hardening your Google account security through strong passwords, two-factor authentication, privacy settings, and best practices"
 ---
 
-# Securing Your Google Account
+<span id="securing-your-google-account"></span>
 
 ## Project Overview
 This guide provides actionable recommendations for improving your Google account's security posture through essential steps like using strong passwords, enabling two-factor authentication, limiting account access, managing privacy settings, and implementing additional security measures.

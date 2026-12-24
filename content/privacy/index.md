@@ -2,13 +2,14 @@
 date: "2026-03-04"
 title: "Privacy Policy"
 description: "Comprehensive privacy policy detailing our minimal data handling practices"
+showPostNavLinks: false
 ---
 
-# Privacy Policy
+<span id="privacy-policy"></span>
 
 ## 1. Overview
 
-This privacy policy explains how [profincognito.me](https://profincognito.me) ("the Website") handles data privacy and security. As a static website focused on security research and digital rights advocacy, we maintain minimal data collection while ensuring transparency about our practices.
+This privacy policy explains how [profincognito.me]({{< relurl "" >}}) ("the Website") handles data privacy and security. As a static website focused on security research and digital rights advocacy, we maintain minimal data collection while ensuring transparency about our practices.
 
 ## 2. Technical Infrastructure
 
@@ -22,7 +23,7 @@ This privacy policy explains how [profincognito.me](https://profincognito.me) ("
 ### 2.2 Privacy-First Architecture
 We implement:
 - No first-party analytics or tracking scripts in the site source
-- No cookies
+- No cookies set by the site’s own code
 - No `localStorage` persistence for UI preferences
 - Content images served locally from this domain
 - No automatic third-party embeds
@@ -42,7 +43,7 @@ We explicitly do not:
 - Store IP addresses in first-party application logs or site-owned analytics
 
 ### 3.2 Cloudflare Services
-Cloudflare provides CDN, DNS, DDoS protection, and security enforcement. This site does not run first-party analytics, user accounts, tracking cookies, or application-level visitor logging. Cloudflare may process request metadata, including IP-related network information, for routing, abuse prevention, security, and operational purposes.
+Cloudflare provides CDN, DNS, DDoS protection, and security enforcement. It may add browser checks or set security cookies at the network edge. See [Cloudflare’s cookie documentation](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/). This site does not run first-party analytics, user accounts, tracking cookies, or application-level visitor logging. Cloudflare may process request metadata, including IP-related network information, for routing, abuse prevention, security, and operational purposes.
 
 ## 4. Security Measures
 

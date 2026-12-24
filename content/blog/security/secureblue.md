@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-11-27"
+archiveRecord: true
 title: "secureblue: Redefining Security in Linux Desktop Operating Systems"
 description: "An in-depth look at secureblue, a security-hardened Linux distribution built on Fedora Atomic that aims to be the most secure desktop Linux OS while maintaining usability."
 tags:
@@ -24,6 +25,8 @@ tags:
   - "operating-system-security"
   - "open-source-security"
 ---
+
+> **Disclosure.** I work at Brave. This piece was in my archive before I joined the company in December 2025.
 
 In today's online landscape, security is paramount. With cyber threats becoming increasingly sophisticated, users need an operating system that not only provides robust security features but also maintains usability. **secureblue** emerges as a promising solution, aiming to redefine the standards of security in Linux desktop environments.
 

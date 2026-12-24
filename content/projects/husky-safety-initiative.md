@@ -1,5 +1,6 @@
 ---
-date: "2026-03-04"
+date: "2024-11-18"
+archiveRecord: true
 title: "Husky Safety Initiative"
 description: "A curated digital-safety resource list for the Northeastern community."
 ---

@@ -1,43 +1,12 @@
 ---
-date: "2026-03-04"
-title: "Blog"
-description: "Insights on Privacy, Security, and Strategic Thinking"
-params:
-  feedIcon: true
-  feedURL: /blog/index.xml
+title: "Writing"
+description: "Technical articles, practical guides and personal essays."
 ---
 
-## What to Expect
+<span id="what-to-expect"></span><span id="privacy--security-analysis"></span>
 
-### Fundamentals
-- Breaking down complex concepts
-- Analytical frameworks for strategic thinking
-- Mental models for problem-solving
-- Critical thinking and analysis approaches
+[Security]({{< relref "/blog/security/_index.md" >}}) · [Privacy]({{< relref "/blog/privacy/_index.md" >}}) · <span id="open-source--technology"></span>[Open source]({{< relref "/blog/opensource/_index.md" >}}) · <span id="fundamentals"></span>[Personal essays]({{< relref "/blog/fundamentals/_index.md" >}}) · <span id="additional-resources"></span>[RSS]({{< relref "/blog/_index.md" >}}index.xml)
 
-### Open Source & Technology
-- Analysis of open source privacy tools
-- Security-focused software development
-- Community-driven technological solutions
-- Open source governance and trust models
+<span id="strategic-applications"></span>
 
-### Privacy & Security Analysis
-- Current privacy challenges and solutions
-- Security implementation strategies
-- Critical analysis of tools and methods
-- Threat modeling approaches
-
-### Strategic Applications
-- Chess-inspired security thinking
-- Pattern recognition in threat analysis
-- Defensive strategy development
-- Adversarial modeling techniques
-
-## Additional Resources
-- Formal research papers and publications → [Research](/research/)
-- Technical projects and implementations → [Projects](/projects/)
-- Chess strategy and analysis → [Chess](/chess/)
-
----
-
-*Subscribe via [RSS](/blog/index.xml)*
+For findings and responses from maintainers, see [Investigations]({{< relref "/investigations/_index.md" >}}). An archive date means I can document that the piece existed by that month. It may have first appeared earlier.

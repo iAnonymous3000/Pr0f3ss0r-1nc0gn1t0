@@ -1,58 +1,38 @@
 ---
-date: "2026-03-04"
-title: "The Ultimate iOS Hardening Guide"
-description: "A comprehensive guide for enhancing security and privacy on iOS and iPadOS devices through device selection, security settings, and best practices"
+date: "2024-11-21"
+archiveRecord: true
+title: "iOS Hardening Guide"
+description: "An archived guide to iPhone and iPad privacy settings, with a link to the original project."
 ---
 
-# The Ultimate iOS Hardening Guide
+<span id="the-ultimate-ios-hardening-guide"></span>
+
+**Version note.** The guide’s README was last edited on May 20, 2024. [TLDR InfoSec linked to the guide in April 2026](https://tldr.tech/infosec/2026-04-20). That later mention does not mean the settings were retested on a newer iOS release.
 
 ## Project Overview
-This guide provides comprehensive steps and best practices for securing iOS and iPadOS devices. From initial device selection to advanced security configurations, we cover essential measures for protecting your Apple devices and personal data.
+
+I wrote this guide to help people review device access, app permissions and privacy settings on an iPhone or iPad.
 
 ## Why This Matters
-Your iOS device contains a wealth of personal information and provides access to sensitive accounts. Proper security hardening helps protect against threats like device theft, data breaches, surveillance, and unauthorized access while maintaining privacy in an increasingly connected world.
+
+Settings, menu paths and defaults change between releases. Check the version you use against [Apple’s current iPhone documentation](https://support.apple.com/guide/iphone/welcome/ios).
 
 ## Key Features
-- Device selection guidance
-- Biometric security setup
-- Privacy settings optimization
-- Location services management
-- App permission controls
-- Secure communication
-- Data protection methods
-- Physical security measures
+
+The guide covers passcodes, biometric unlock, location services and app permissions.
 
 ## Project Goals
-- Enhance iOS device security
-- Protect user privacy
-- Prevent unauthorized access
-- Secure sensitive data
-- Enable safe device usage
+
+Start with what you want to protect, then choose the settings that fit how you use the device.
 
 ## Browse the Guide
-Explore the complete guide:  
-[iOS Hardening Guide on GitHub](https://github.com/iAnonymous3000/iOS-Hardening-Guide)
+
+[Read the archived guidance and see its history on GitHub](https://github.com/iAnonymous3000/iOS-Hardening-Guide).
 
 ## Topics Covered
-- Device Selection & Setup
-- Passcode Configuration
-- Find My iPhone Setup
-- Two-Factor Authentication
-- Location Services Management
-- App Permission Controls
-- VPN & Network Security
-- Privacy-Focused Apps
-- Physical Device Security
-- Advanced Protection Features
+
+Device setup, account access, Find My, communication, network privacy and physical security.
 
 ## Contributing
-This is an open educational resource that welcomes contributions from:
-- Security Researchers
-- Privacy Advocates
-- iOS Developers
-- Apple Platform Experts
-- Security-Conscious Users
 
----
-
-*Strengthening iOS security for everyone.*
+If you find an outdated step, a correction that identifies the affected iOS release is particularly helpful.

@@ -1,176 +1,83 @@
-import * as params from '@params';
+import * as params from "@params";
+import { createSearch } from "./search-rank.js";
 
-let fuse;
-const resList = document.getElementById('searchResults');
-const sInput = document.getElementById('searchInput');
-let first;
-let last;
-let currentElem = null;
-let resultsAvailable = false;
+const box = document.getElementById("searchbox");
+const input = document.getElementById("searchInput");
+const list = document.getElementById("searchResults");
+const status = document.getElementById("searchStatus");
+let search;
 
-function fuseOptions() {
-    const defaults = {
-        distance: 100,
-        threshold: 0.4,
-        ignoreLocation: true,
-        keys: [
-            'title',
-            'permalink',
-            'summary',
-            'content'
-        ]
-    };
-
-    if (!params.fuseOpts) return defaults;
-
-    return {
-        isCaseSensitive: params.fuseOpts.iscasesensitive ?? false,
-        includeScore: params.fuseOpts.includescore ?? false,
-        includeMatches: params.fuseOpts.includematches ?? false,
-        minMatchCharLength: params.fuseOpts.minmatchcharlength ?? 1,
-        shouldSort: params.fuseOpts.shouldsort ?? true,
-        findAllMatches: params.fuseOpts.findallmatches ?? false,
-        keys: params.fuseOpts.keys ?? defaults.keys,
-        location: params.fuseOpts.location ?? 0,
-        threshold: params.fuseOpts.threshold ?? defaults.threshold,
-        distance: params.fuseOpts.distance ?? defaults.distance,
-        ignoreLocation: params.fuseOpts.ignorelocation ?? defaults.ignoreLocation
-    };
-}
-
-function resultLimit() {
-    const limit = Number(params.fuseOpts?.limit);
-    return Number.isFinite(limit) && limit > 0 ? limit : undefined;
-}
-
-function clearResults() {
-    resultsAvailable = false;
-    first = null;
-    last = null;
-    currentElem = null;
-    resList.replaceChildren();
-}
-
-function addResult(result, fragment) {
-    const item = result.item || {};
-    const title = item.title || '';
-    const permalink = item.permalink || '#';
-
-    const li = document.createElement('li');
-    li.classList.add('post-entry');
-
-    const header = document.createElement('header');
-    header.classList.add('entry-header');
-    header.append(document.createTextNode(`${title}\u00a0\u00bb`));
-
-    const link = document.createElement('a');
-    link.href = permalink;
-    link.setAttribute('aria-label', title);
-
-    li.append(header, link);
-    fragment.append(li);
-}
-
-function renderResults(results) {
-    if (results.length === 0) {
-        clearResults();
-        return;
-    }
-
+function display() {
+    if (!search) return;
+    const query = input.value.trim();
+    const results = search(query);
     const fragment = document.createDocumentFragment();
-    results.forEach((result) => addResult(result, fragment));
-    resList.replaceChildren(fragment);
-    resultsAvailable = true;
-    first = resList.firstElementChild;
-    last = resList.lastElementChild;
+    for (const item of results) {
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = item.permalink;
+        const section = document.createElement("span");
+        section.className = "eyebrow";
+        section.textContent = item.section;
+        const title = document.createElement("strong");
+        title.textContent = item.title;
+        const description = document.createElement("span");
+        description.className = "search-summary";
+        description.textContent = item.doi || item.summary;
+        link.append(section, title);
+        if (item.affiliation) {
+            const affiliation = document.createElement("span");
+            affiliation.className = "affiliation";
+            affiliation.textContent = item.affiliation;
+            link.append(affiliation);
+        }
+        link.append(description);
+        row.append(link);
+        fragment.append(row);
+    }
+    list.replaceChildren(fragment);
+    if (!query) status.textContent = "";
+    else if (!results.length) status.textContent = "No matches. Try a shorter title or check the DOI.";
+    else status.textContent = "Showing " + results.length + (results.length === 1 ? " result." : " results.");
 }
 
-function runSearch() {
-    const query = sInput.value.trim();
-    if (!fuse || !query) {
-        clearResults();
+async function load() {
+    status.textContent = "Loading the search index…";
+    try {
+        const response = await fetch(box.dataset.index);
+        if (!response.ok) throw new Error("Index unavailable");
+        search = createSearch(await response.json(), Fuse, params.fuseOpts);
+        display();  // Also apply anything typed while the index was loading.
+    } catch {
+        status.textContent = "The search index could not load. Reload this page or use the navigation links.";
+    }
+}
+
+function navigate(event) {
+    if (event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === "Escape") {
+        event.preventDefault();
+        input.value = "";
+        display();
+        input.focus();
         return;
     }
-
-    const limit = resultLimit();
-    const results = limit ? fuse.search(query, { limit }) : fuse.search(query);
-    renderResults(results);
+    const results = Array.from(list.querySelectorAll("a"));
+    if (!results.length) return;
+    const index = results.indexOf(event.target);
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const next = index + (event.key === "ArrowDown" ? 1 : -1);
+        if (next === -2) results.at(-1).focus();
+        else (results[next] ?? input).focus();
+    } else if (event.key === "Enter" && event.target === input) {
+        event.preventDefault();
+        results[0].click();
+    }
 }
 
-function loadSearchIndex() {
-    const xhr = new XMLHttpRequest();
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState !== 4 || xhr.status !== 200) return;
-
-        const data = JSON.parse(xhr.responseText);
-        if (data) fuse = new Fuse(data, fuseOptions());
-    };
-    xhr.open('GET', new URL('../index.json', window.location.href).toString());
-    xhr.send();
-}
-
-function activeToggle(ae) {
-    document.querySelectorAll('.focus').forEach(function (element) {
-        element.classList.remove('focus');
-    });
-
-    if (!ae) return;
-
-    ae.focus();
-    currentElem = ae;
-    ae.parentElement?.classList.add('focus');
-}
-
-function reset() {
-    clearResults();
-    sInput.value = '';
-    sInput.focus();
-}
-
-function bindKeyboard() {
-    document.addEventListener('keydown', function (e) {
-        const key = e.key;
-        let ae = document.activeElement;
-        const searchBox = document.getElementById('searchbox');
-        const inbox = searchBox?.contains(ae);
-
-        if (ae === sInput) {
-            document.querySelectorAll('.focus').forEach(function (element) {
-                element.classList.remove('focus');
-            });
-        } else if (currentElem) {
-            ae = currentElem;
-        }
-
-        if (key === 'Escape' && inbox) {
-            reset();
-        } else if (!resultsAvailable || !inbox) {
-            return;
-        } else if (key === 'ArrowDown') {
-            e.preventDefault();
-            if (ae === sInput) {
-                activeToggle(first?.lastElementChild);
-            } else if (ae.parentElement !== last) {
-                activeToggle(ae.parentElement?.nextElementSibling?.lastElementChild);
-            }
-        } else if (key === 'ArrowUp') {
-            e.preventDefault();
-            if (ae.parentElement === first) {
-                activeToggle(sInput);
-            } else if (ae !== sInput) {
-                activeToggle(ae.parentElement?.previousElementSibling?.lastElementChild);
-            }
-        } else if (key === 'ArrowRight' && ae !== sInput) {
-            ae.click();
-        }
-    });
-}
-
-if (resList && sInput) {
-    window.addEventListener('load', loadSearchIndex);
-    sInput.addEventListener('input', runSearch);
-    sInput.addEventListener('search', function () {
-        if (!this.value) reset();
-    });
-    bindKeyboard();
+if (box && list && input && status) {
+    input.addEventListener("input", display);
+    box.addEventListener("keydown", navigate);
+    load();
 }

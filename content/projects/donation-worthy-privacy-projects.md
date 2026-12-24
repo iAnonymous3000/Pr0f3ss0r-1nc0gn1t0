@@ -1,10 +1,11 @@
 ---
-date: "2026-03-04"
+date: "2024-11-17"
+archiveRecord: true
 title: "Donation-Worthy Privacy Projects"
 description: "A curated list of opensource apps and services deserving of your support"
 ---
 
-# Donation-Worthy Privacy Projects
+<span id="donation-worthy-privacy-projects"></span>
 
 ## Project Overview
 A carefully curated collection of open-source applications and services that are making significant contributions to digital privacy and security. This project highlights initiatives that deserve community support and recognition for their commitment to user freedom and privacy.

@@ -24,6 +24,7 @@
 
         <h1 class="post-title">{{ .Title }}</h1>
 
+        {{ partial "affiliation.html" . }}
         {{- with .Description }}
           <div class="post-description">{{ . }}</div>
         {{- end }}

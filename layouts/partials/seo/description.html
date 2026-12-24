@@ -5,4 +5,8 @@
   {{- else -}}{{- $description = printf "%s: articles and resources by %s." .Title site.Title -}}
   {{- end -}}
 {{- end -}}
+{{- $pager := partial "seo/pager.html" . -}}
+{{- if gt $pager.number 1 -}}
+  {{- $description = printf "%s, page %d. %s" .Title $pager.number $description -}}
+{{- end -}}
 {{- return ($description | plainify | htmlUnescape | strings.TrimSpace | truncate 180) -}}

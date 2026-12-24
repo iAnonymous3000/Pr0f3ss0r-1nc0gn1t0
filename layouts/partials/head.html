@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-{{- if hugo.IsProduction | or (eq site.Params.env "production") | and (ne .Params.robotsNoIndex true) (ne .Kind "404") }}
+{{- if and (or hugo.IsProduction (eq site.Params.env "production")) (partial "seo/indexable.html" .) }}
 <meta name="robots" content="index, follow, max-image-preview:large">
 {{- else }}
 <meta name="robots" content="noindex, follow">
@@ -10,7 +10,11 @@
 {{- /* Shared page metadata keeps titles, snippets and canonical URLs consistent. */ -}}
 <title>{{ partial "seo/title.html" . }}</title>
 <meta name="description" content="{{ partial "seo/description.html" . }}">
+{{- if .Params.doi }}
+{{- partial "seo/citation.html" . }}
+{{- else }}
 <meta name="author" content="{{ partial "author.html" . }}">
+{{- end }}
 <link rel="canonical" href="{{ partial "seo/current-url.html" . }}">
 {{- if site.Params.analytics.google.SiteVerificationTag }}
 <meta name="google-site-verification" content="{{ site.Params.analytics.google.SiteVerificationTag }}">
@@ -82,7 +86,12 @@
 
 {{- /* RSS */}}
 {{ range .AlternativeOutputFormats -}}
+{{ if ne .Rel "describedby" -}}
 <link rel="{{ .Rel }}" type="{{ .MediaType.Type | html }}" href="{{ .Permalink | safeURL }}">
+{{ end -}}
+{{ end -}}
+{{ with site.Home.OutputFormats.Get "LLMS" -}}
+<link rel="describedby" type="text/plain" href="{{ .RelPermalink }}" title="Guide to public records">
 {{ end -}}
 {{- if .IsTranslated -}}
 {{- range .AllTranslations -}}
