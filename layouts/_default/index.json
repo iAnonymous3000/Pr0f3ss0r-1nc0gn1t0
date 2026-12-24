@@ -7,8 +7,9 @@
     {{- if .Params.hideFromToolsCards }}{{ $section = "Directory archive" }}{{ end -}}
     {{- if eq .Params.recordType "paper" }}{{ $section = .Params.venue }}{{ end -}}
     {{- if and (eq .Section "tools") .IsPage (not .Params.hideFromToolsCards) }}{{ $section = "Tools directory" }}{{ end -}}
-    {{- $summary := .Description | default .Params.summary | default .Summary | plainify | htmlUnescape | truncate 240 -}}
-    {{- $content := .Plain | htmlUnescape | strings.Truncate site.Params.search.contentLength -}}
+    {{- /* Truncate returns HTML. Search uses plain text via textContent. */ -}}
+    {{- $summary := .Description | default .Params.summary | default .Summary | plainify | htmlUnescape | truncate 240 | htmlUnescape -}}
+    {{- $content := .Plain | htmlUnescape | strings.Truncate site.Params.search.contentLength | htmlUnescape -}}
     {{- /* Display the relationship separately from the fields scored by Fuse. */ -}}
     {{- $affiliation := partial "affiliation.html" . | plainify | strings.TrimSpace -}}
     {{- $rows = $rows | append (dict "title" .Title "section" $section "content" $content

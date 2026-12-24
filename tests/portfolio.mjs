@@ -53,6 +53,8 @@ function checkMetadata(read, prefix) {
     assert.ok(directory.startsWith("# " + person.name + "\n"));
     assert.ok(directory.includes("(" + person.url + ")"));
     assert.ok(read("index.html").includes(prefix + "llms.txt"));
+    const hush = graph("investigations/hush-line/").find(entry => entry["@type"] === "Article");
+    assert.match(hush.description, /Science & Design/);
     assert.match(read("investigations/index.html"), /<a [^>]*entry-title-link[^>]*>[^<\s]/);
     for (const [slug, doi] of papers) {
         const path = "research/" + slug + "/";
@@ -129,6 +131,14 @@ function checkDisclosures(read, prefix, rows, search) {
 for (const [directory, prefix] of [[primary, "/"], [mirror, "/Pr0f3ss0r-1nc0gn1t0/"]]) {
     const read = file => readFileSync(join(directory, file), "utf8");
     const rows = JSON.parse(read("index.json"));
+    const hush = rows.find(row => row.permalink === prefix + "investigations/hush-line/");
+    assert.match(hush.summary, /Science & Design/);
+    assert.match(hush.content, /Science & Design/);
+    for (const row of rows) {
+        assert.doesNotMatch(row.summary, /&(?:amp|quot|apos|#34|#39);/, row.permalink);
+    }
+    assert.deepEqual(readFileSync(join(directory, "favicon.ico")),
+        readFileSync(join(directory, "images/favicon/favicon.ico")));
     const search = createSearch(rows, Fuse);
     const first = query => search(query)[0]?.permalink;
     for (const [title, slug] of projects) {

@@ -71,7 +71,7 @@
     "isPartOf" $websiteRef
     "inLanguage" (.Language.Lang | default "en-us") -}}
   {{- with (.Description | default .Summary | plainify | htmlUnescape | strings.TrimSpace) -}}
-    {{- $document = merge $document (dict "description" (truncate 220 .)) -}}
+    {{- $document = merge $document (dict "description" (truncate 220 . | htmlUnescape)) -}}
   {{- end -}}
 
   {{- if eq $pageType "ProfilePage" -}}

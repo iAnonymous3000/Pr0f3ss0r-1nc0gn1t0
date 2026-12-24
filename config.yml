@@ -29,6 +29,9 @@ module:
         - "! images/content/support-38d62943-7b5d-4590-a7b8-a2ef26ec3140.png"
         - "! images/content/support-ab327dbe-cbbc-4f84-9e87-297b9df9cb76.png"
         - "**"
+    # Reuse the declared site icon for clients that request /favicon.ico.
+    - source: static/images/favicon/favicon.ico
+      target: static/favicon.ico
 
 # Production Settings
 buildDrafts: false
