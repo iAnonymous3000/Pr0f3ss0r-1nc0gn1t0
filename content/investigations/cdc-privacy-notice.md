@@ -3,11 +3,12 @@ title: "What an automated check missed in the CDC privacy notice"
 shortTitle: "Site Behavior Lab"
 date: 2026-12-23
 weight: 2
-role: "Built and tested"
+role: "Built and corrected"
 eventMonth: "December 2026"
+summaryDisclosure: "I develop Site Behavior Lab and work at Brave."
 description: "I followed the links in a privacy notice and found the disclosure my automated check had missed."
 summary: "My scanner found Google Analytics requests during a visit to the CDC website. I found the disclosure one link beyond the page it checked."
-homeSummary: "I built a tool to record what a website does during a browser visit. When it missed a disclosure on the CDC website, I traced the gap to a linked page."
+homeSummary: "My scanner recorded Google Analytics requests on the CDC website. I corrected my interpretation after finding the disclosure on a page linked from the privacy notice."
 searchTerms: ["Site Behavior Lab CDC", "Google Analytics", "privacy notice"]
 ---
 

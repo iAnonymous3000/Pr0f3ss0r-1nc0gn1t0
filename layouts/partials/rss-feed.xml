@@ -57,9 +57,9 @@
           {{- end }}
           <description>{{ if .Params.archiveRecord }}In the archive by {{ .Date.Format "January 2006" }}. {{ end }}{{ with $affiliation }}{{ . | plainify | strings.TrimSpace | transform.HTMLEscape | safeHTML }} {{ end }}{{ with .Description }}{{ . | transform.HTMLEscape | safeHTML }}{{ else }}{{ .Summary | transform.HTMLEscape | safeHTML }}{{ end }}</description>
           {{- if site.Params.ShowFullTextinRSS }}
-          {{- /* Directory pages get the note from their layout. Project prose already includes it. */}}
+          {{- /* Tool cards get the note from their layout. Articles and projects disclose in the body. */}}
           {{- $body := .Content }}
-          {{- if and $affiliation (eq .Section "tools") }}
+          {{- if and $affiliation (eq .Section "tools") (not .Params.summaryDisclosure) }}
             {{- $body = printf "%s%s" $affiliation $body }}
           {{- end }}
           <content:encoded>{{ printf "<![CDATA[%s]]>" (replace $body "]]>" "]]]]><![CDATA[>") | safeHTML }}</content:encoded>

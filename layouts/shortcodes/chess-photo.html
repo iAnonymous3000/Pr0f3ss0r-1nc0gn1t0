@@ -1,0 +1,14 @@
+{{- $file := .Get 0 -}}
+{{- $alt := .Get 1 -}}
+{{- with resources.Get (printf "images/chess/%s" $file) -}}
+  {{- $small := .Resize "400x webp q85" -}}
+  {{- $large := .Resize "800x webp q85" -}}
+  <a class="chess-photo" href="{{ printf "images/content/%s" $file | relURL }}">
+    <img loading="lazy" decoding="async" src="{{ $small.RelPermalink }}"
+         srcset="{{ $small.RelPermalink }} 400w, {{ $large.RelPermalink }} 800w"
+         sizes="(max-width: 428px) calc(100vw - 28px), 400px"
+         width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $alt }}">
+  </a>
+{{- else -}}
+  {{- errorf "Chess photo not found: %s" $file -}}
+{{- end -}}

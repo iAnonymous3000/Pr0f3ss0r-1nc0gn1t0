@@ -41,7 +41,7 @@
 {{ end }}
 ## More
 
-{{ range slice "/blog" "/tools" "/contact" -}}
+{{ range slice "/blog" "/tools" "/chess" "/contact" -}}
 {{ with site.GetPage . -}}
 - [{{ .Title }}]({{ partial "seo/canonical.html" . }}): {{ .Description }}
 {{ end -}}

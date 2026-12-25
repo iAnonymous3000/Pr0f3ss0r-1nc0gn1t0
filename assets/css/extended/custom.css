@@ -1,6 +1,13 @@
 /* Chess page specific styles */
-.chess-section {
-    margin: 2rem 0;
+.chess-photo {
+    display: block;
+    max-width: 400px;
+    margin: 1rem auto 2rem;
+}
+
+.post-content .chess-photo img {
+    width: 100%;
+    margin: 0;
 }
 
 .chess-principles {

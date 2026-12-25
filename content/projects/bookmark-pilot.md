@@ -3,6 +3,7 @@ title: "Bookmark Pilot"
 description: "An experimental Brave extension for choosing a bookmark folder and title."
 date: 2026-12-23
 recordType: "software"
+summaryDisclosure: "I work at Brave."
 codeRepository: "https://github.com/iAnonymous3000/bookmark-pilot"
 showToc: false
 searchTerms: ["bookmark-pilot","bookmark organizer"]

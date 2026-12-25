@@ -1,4 +1,6 @@
-{{- if .Params.braveProduct -}}
+{{- if .Params.summaryDisclosure -}}
+<p class="affiliation">{{ .Params.summaryDisclosure }}</p>
+{{- else if .Params.braveProduct -}}
 <p class="affiliation">I work at Brave.</p>
 {{- else if .Params.builtByAuthor -}}
 <p class="affiliation">I build this tool and work at Brave.</p>

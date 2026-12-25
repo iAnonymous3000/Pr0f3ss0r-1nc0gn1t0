@@ -348,8 +348,17 @@
       return;
     }
 
-    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-tool-card]'));
-    var groups = Array.prototype.slice.call(document.querySelectorAll('[data-tool-group]'));
+    var directory = document.querySelector('.tools-content');
+    // Capture browse order once, before any query can move cards or categories.
+    var groups = Array.from(document.querySelectorAll('[data-tool-group]'), function (group) {
+      return {
+        element: group,
+        grid: group.querySelector('.tools-grid'),
+        cards: Array.from(group.querySelectorAll('[data-tool-card]'), function (card) {
+          return { element: card, meta: getCardMeta(card) };
+        })
+      };
+    });
     var count = document.querySelector('[data-tools-filter-count]');
     var empty = document.querySelector('[data-tools-filter-empty]');
     var sortMode = document.querySelector('[data-tools-sort-mode]');
@@ -361,7 +370,7 @@
     var clearSearchButton = document.querySelector('[data-tools-clear-search]');
     var searchAllLink = document.querySelector('[data-tools-search-all]');
     var searchAllBase = searchAllLink ? searchAllLink.getAttribute('href') : '';
-    var cardMeta = new Map();
+    input.closest('[data-tools-filter-root]').hidden = false;
     var directorySpy = initDirectoryScrollSpy();
     var categoryStateQueued = false;
     var categoryInteracted = false;
@@ -484,60 +493,50 @@
       });
     }
 
-    cards.forEach(function (card) {
-      cardMeta.set(card, getCardMeta(card));
-    });
+    // Keep keyboard and screen-reader order identical to the visual grid.
+    function placeInOrder(parent, items) {
+      items.forEach(function (item, index) {
+        var current = parent.children[index];
+        if (current !== item.element) {
+          parent.insertBefore(item.element, current);
+        }
+      });
+    }
 
     function applyFilter() {
       var terms = normalize(input.value).split(' ').filter(Boolean);
       var isFiltering = terms.length > 0;
       var activeSort = sortMode ? sortMode.value : 'relevance';
       var visibleCount = 0;
-      var groupScores = new Map();
-      var visibleCards = [];
+      var orderedGroups = groups.slice();
 
       document.body.classList.toggle('tools-filter-active', isFiltering);
 
-      cards.forEach(function (card) {
-        var score = isFiltering ? scoreCard(cardMeta.get(card), terms) : 0;
-        var matches = !isFiltering || score >= 0;
-
-        card.hidden = !matches;
-        card.style.order = '';
-        if (matches) {
-          visibleCount += 1;
-          visibleCards.push(card);
-        }
-
-        var group = card.closest('[data-tool-group]');
-        if (group && matches) {
-          groupScores.set(group, Math.max(groupScores.get(group) || 0, score));
-        }
-      });
-
-      if (isFiltering && activeSort === 'relevance') {
-        visibleCards.forEach(function (card) {
-          var score = scoreCard(cardMeta.get(card), terms);
-          card.style.order = String(10000 - score);
-        });
-      } else if (isFiltering && activeSort === 'az') {
-        visibleCards.sort(function (left, right) {
-          return cardMeta.get(left).title.localeCompare(cardMeta.get(right).title);
-        });
-        visibleCards.forEach(function (card, index) {
-          card.style.order = String(index + 1);
-        });
-      }
-
       groups.forEach(function (group) {
-        var groupCards = Array.prototype.slice.call(group.querySelectorAll('[data-tool-card]'));
-        var groupVisible = groupCards.some(function (card) {
-          return !card.hidden;
+        group.score = -1;
+        var orderedCards = group.cards.slice();
+        orderedCards.forEach(function (card) {
+          card.score = isFiltering ? scoreCard(card.meta, terms) : 0;
+          card.element.hidden = card.score < 0;
+          if (!card.element.hidden) visibleCount += 1;
+          group.score = Math.max(group.score, card.score);
         });
 
-        group.hidden = !groupVisible;
-        group.style.order = isFiltering && groupVisible && activeSort === 'relevance' ? String(10000 - (groupScores.get(group) || 0)) : '';
+        group.element.hidden = group.score < 0;
+        if (isFiltering) {
+          orderedCards.sort(function (left, right) {
+            return activeSort === 'az' ? left.meta.title.localeCompare(right.meta.title) : right.score - left.score;
+          });
+        }
+        placeInOrder(group.grid, orderedCards);
       });
+
+      if (directory) {
+        if (isFiltering && activeSort === 'relevance') {
+          orderedGroups.sort(function (left, right) { return right.score - left.score; });
+        }
+        placeInOrder(directory, orderedGroups);
+      }
 
       if (count) {
         count.textContent = countLabel(visibleCount);
@@ -554,7 +553,7 @@
         if (!isFiltering) {
           sortStatus.textContent = 'Browse order';
         } else if (activeSort === 'az') {
-          sortStatus.textContent = 'Results sorted by name (A-Z)';
+          sortStatus.textContent = directory ? 'Results sorted by name within each category' : 'Results sorted by name (A-Z)';
         } else {
           sortStatus.textContent = 'Results sorted by relevance';
         }

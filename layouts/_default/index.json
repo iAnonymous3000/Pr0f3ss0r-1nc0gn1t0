@@ -12,10 +12,14 @@
     {{- $content := .Plain | htmlUnescape | strings.Truncate site.Params.search.contentLength | htmlUnescape -}}
     {{- /* Display the relationship separately from the fields scored by Fuse. */ -}}
     {{- $affiliation := partial "affiliation.html" . | plainify | strings.TrimSpace -}}
-    {{- $rows = $rows | append (dict "title" .Title "section" $section "content" $content
+    {{- $row := dict "title" .Title "section" $section "content" $content
          "affiliation" $affiliation
          "permalink" .RelPermalink "summary" $summary "doi" (.Params.doi | default "")
-         "terms" (.Params.searchTerms | default slice) "record" (.Params.recordType | default "")) -}}
+         "terms" (.Params.searchTerms | default slice) "record" (.Params.recordType | default "") -}}
+    {{- with .Params.exactSearchTerms -}}
+      {{- $row = merge $row (dict "exactTerms" .) -}}
+    {{- end -}}
+    {{- $rows = $rows | append $row -}}
   {{- end -}}
 {{- end -}}
 {{- $rows | jsonify -}}

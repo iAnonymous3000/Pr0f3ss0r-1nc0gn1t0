@@ -2,6 +2,7 @@
 title: "Into the Cyberverse"
 date: "2024-11-17"
 archiveRecord: true
+summaryDisclosure: "I work at Brave. These choices are my own."
 description: "My collection of privacy tools and software alternatives on AlternativeTo."
 ---
 

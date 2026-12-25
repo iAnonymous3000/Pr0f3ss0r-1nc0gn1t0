@@ -1,38 +1,35 @@
 ---
 date: "2026-03-04"
 title: "Chess Journey"
-description: "Competitive chess, writing, and experiences | Former NEU Chess Club Strategic Advisor"
+description: "I play competitive chess."
+exactSearchTerms: ["Northeastern Chess", "Boylston", "Boylston Chess", "Sooraj chess", "Sooraj Sathyanarayanan chess"]
 ---
 
-I'm a competitive chess player and enjoy writing about chess and security. I hold an MS in Cybersecurity from Northeastern University. I served as Strategic Advisor to the NEU Chess Club from April 2023 to December 2024.
+## Tournament result
+
+<span id="massachusetts-collegiate-chess-tournament-4--april-2-2023"></span>
+
+On April 2, 2023, I **won all three games and finished first in my section** at the Massachusetts Collegiate Chess Tournament #4. The event was unrated.
+
+[Standings](https://boylstonchess.org/files/event/916/standings) · [Round results](https://boylstonchess.org/files/event/916/wallchart) · [Event details](https://boylstonchess.org/events/916/massachusetts-collegiate-chess-tournament-4)
+
+## Northeastern Chess Club
+
+While studying cybersecurity at Northeastern University, I served as Strategic Advisor to the NEU Chess Club from April 2023 to December 2024. I also wrote about [what chess taught me about security]({{< relref "/blog/security/cyber-security-chess-strategy.md" >}}).
 
 ## Chess encounters
 
 ### Meeting Garry Kasparov
 
-<div class="chess-section">
-    <img class="img-profile" loading="lazy" src="{{< relurl "images/content/chess-_index-a95decab-7926-4c8d-9921-bd4e2c017307.png" >}}" alt="Meeting with Garry Kasparov">
-</div>
+I met Garry Kasparov at the “Beyond Boundaries” event during my time at Northeastern.
 
-During my time at Northeastern, I met Garry Kasparov at the "Beyond Boundaries" event.
+{{< chess-photo "chess-_index-a95decab-7926-4c8d-9921-bd4e2c017307.png" "Sooraj Sathyanarayanan with Garry Kasparov" >}}
 
 ### Meeting Viswanathan Anand
 
-<div class="chess-section">
-    <img class="img-profile" loading="lazy" src="{{< relurl "images/content/chess-_index-c7880be8-94b5-4965-bbe6-09f070df4511.png" >}}" alt="Meeting with Viswanathan Anand">
-</div>
-
 Meeting five-time World Chess Champion Viswanathan Anand was another memorable experience.
 
-## Tournament result
-
-### Massachusetts Collegiate Chess Tournament #4 — April 2, 2023
-
-I finished first with **3 points from 3 games**. The [organizer's final standings](https://boylstonchess.org/files/event/916/standings) record the result. The [event page](https://boylstonchess.org/events/916/massachusetts-collegiate-chess-tournament-4) describes the three-round tournament, G/60 d5 time control, and unrated play.
-
-## Northeastern Chess Club
-
-I served as **Strategic Advisor from April 2023 to December 2024**. Chess was part of my university life alongside my cybersecurity studies.
+{{< chess-photo "chess-_index-c7880be8-94b5-4965-bbe6-09f070df4511.png" "Sooraj Sathyanarayanan with Viswanathan Anand" >}}
 
 ## Play and explore
 

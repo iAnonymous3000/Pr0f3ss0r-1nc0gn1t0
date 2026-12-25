@@ -56,7 +56,7 @@ In 2022, before founding null NEU, I spoke at four online sessions for the wider
 
 ## Short bio
 
-> Sooraj Sathyanarayanan is a cybersecurity and privacy researcher and a Program Manager at Brave. He builds open-source tools that help people examine how software handles their data. He founded null NEU at Northeastern University, where he earned an MS in Cybersecurity, and taught Digital Forensics and Incident Response at Lasell University.
+> Sooraj Sathyanarayanan is a cybersecurity and privacy researcher and a Program Manager at Brave. He builds open-source tools that help people examine how software handles their data. He led null NEU at Northeastern University, where he earned an MS in Cybersecurity, and served as adjunct faculty at Lasell University.
 
 ## Selected coverage and acknowledgements
 
@@ -85,7 +85,7 @@ I work at Brave. [TechIssuesToday](https://techissuestoday.com/brave-search-ipho
 
 ### Project acknowledgements
 
-[Bitwarden](https://bitwarden.com/resources/feb-2025-spotlight-just-released-bitwarden-security-readiness-kit/) featured my account security guide. [Mysk](https://x.com/mysk_co/status/2065257192735846516) credited my review of Loupe. [SimpleX](https://github.com/simplex-chat/simplexmq/releases/tag/v6.3.1) listed my release verification, and the [Hush Line draft whitepaper](https://hushline.app/assets/files/draft-whitepaper.pdf#page=39) acknowledges my internship.
+[Bitwarden](https://bitwarden.com/resources/feb-2025-spotlight-just-released-bitwarden-security-readiness-kit/) featured my account security guide. I [recommended a prompt before Loupe looks up a location]({{< relref "/investigations/loupe.md" >}}). [SimpleX](https://github.com/simplex-chat/simplexmq/releases/tag/v6.3.1) listed my verification of the v6.3.1 server build, and the [Hush Line draft whitepaper](https://hushline.app/assets/files/draft-whitepaper.pdf#page=39) acknowledges my internship.
 
 ## Beyond work
 

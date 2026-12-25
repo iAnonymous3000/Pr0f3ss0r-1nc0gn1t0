@@ -63,7 +63,7 @@ After building both destinations, run the offline regression checks with Node.js
 node tests/portfolio.mjs public public-mirror
 ```
 
-The checks cover direct project and publication searches, DOI links, disclosures, navigation, paused donation options, feed selection and date order. Also test the mobile menu with Tab, Enter, Space and Escape, check both color schemes and try a long article at phone width.
+The checks cover search, DOI links, disclosures, homepage links, Chess photos, paused donation options, feed selection and date order. Also test the mobile menu with Tab, Enter, Space and Escape, check both color schemes and try a long article at phone width. In Tools, filter for Brave and tab through the results. The order should match the screen for both relevance and alphabetical sorting. Clearing the filter should restore the original category and card order.
 
 ### Updating the portfolio
 
@@ -71,6 +71,9 @@ The checks cover direct project and publication searches, DOI links, disclosures
 - Record pages in Projects and Research have a `recordType`. Link them from their section introduction. For software and contributions, set `date` to the date the profile was written. Give a separate `eventMonth` for historical work when useful. The publication shortcode reuses the citation and author list from the paper page.
 - Direct crypto donations are paused. The Support shortcode and the two static mount exclusions keep those details out of the rendered site. Restore the section and assets together only after both destinations have been verified privately.
 - Use `braveProduct: true` on directory entries for Brave products. This displays the same affiliation in the directory and on the detail page.
+- For articles that disclose an affiliation in the body, set `summaryDisclosure` to the short note readers should see in search and RSS summaries. The note stays separate from search scoring and the full article.
+- Use `exactSearchTerms` for complete search phrases that should match one page. Use `searchTerms` for keywords that should also participate in partial and fuzzy matching.
+- The `chess-photo` shortcode generates two local WebP sizes from the original PNGs in `static/images/content/`. Keep the original names so existing photo links continue to work.
 - `archiveRecord: true` marks a date by which a piece was in the archive. These dates order the archive and appear as month and year. They are excluded from publication dates in feeds and structured data. A guide’s archive date does not certify that it was retested.
 
 ## Deployment

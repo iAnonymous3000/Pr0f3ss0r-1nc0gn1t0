@@ -7,7 +7,7 @@ tags:
   - "Free Software"
   - "LibrePlanet"
   - "Community Building"
-  - "Digital Rights"
+  - "digital rights"
   - "Tech Conference"
   - "FSF"
   - "AI Ethics"

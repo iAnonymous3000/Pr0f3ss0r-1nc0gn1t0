@@ -1,9 +1,10 @@
 ---
 date: "2024-11-29"
 archiveRecord: true
+summaryDisclosure: "I work at Brave. This article predates my work there."
 title: "Understanding Google Safe Browsing and Brave's Implementation: How It Works and Why It's Important"
 description: "A technical deep dive into Google Safe Browsing, its importance, and how browsers like Brave enhance privacy while utilizing this technology."
-tags: ["Google Safe Browsing", "Cybersecurity", "Brave Browser", "Privacy", "Web Security"]
+tags: ["Google Safe Browsing", "cybersecurity", "Brave Browser", "privacy", "Web Security"]
 ---
 
 > **Disclosure.** I work at Brave. This piece was in my archive before I joined the company in December 2025.

@@ -10,6 +10,8 @@ export function createSearch(rows, FuseSearch, options = {}) {
         title: normalize(item.title),
         doi: normalize(item.doi),
         terms: item.terms.map(normalize),
+        // Whole phrases only. A name in an alias must not divert shorter queries.
+        exactTerms: (item.exactTerms ?? []).map(normalize),
     }));
     const fuse = new FuseSearch(rows, {
         threshold: options.threshold ?? 0.3,
@@ -29,10 +31,10 @@ export function createSearch(rows, FuseSearch, options = {}) {
         }
 
         const ranked = [];
-        for (const { item, title, terms } of entries) {
+        for (const { item, title, terms, exactTerms } of entries) {
             let rank;
             if (title === query) rank = item.record ? 0 : 1;
-            else if (terms.includes(query)) rank = 2;
+            else if (terms.includes(query) || exactTerms.includes(query)) rank = 2;
             else if (title.startsWith(query)) rank = 3;
             else if (title.includes(query) || terms.some(term => term.includes(query))) rank = 4;
             else continue;

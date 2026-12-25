@@ -1,10 +1,11 @@
 ---
-title: "The iPhone logs a forensic tool missed"
+title: "How a forensic tool could miss iPhone shutdown logs"
+exactSearchTerms: ["The iPhone logs a forensic tool missed"]
 date: 2026-12-23
 weight: 1
 eventMonth: "July 2026"
 description: "How a change in the way iOS saves shutdown records left a gap in Mobile Verification Toolkit."
-summary: "I reported that Mobile Verification Toolkit could skip older iPhone shutdown logs stored in numbered files. A maintainer fixed the gap that day. The change shipped on July 29."
+summary: "I reported that Mobile Verification Toolkit could miss older iPhone shutdown logs in numbered files. A maintainer merged the fix within 24 hours. It shipped July 29, 2026."
 searchTerms: ["MVT", "Mobile Verification Toolkit", "iOS 26", "shutdown.log", "sysdiagnose", "830", "834", "iPhone shutdown logs"]
 evidence:
   - label: "Report"

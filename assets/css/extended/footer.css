@@ -7,6 +7,14 @@
 .site-footer small { width: 100%; font-size: .85rem; }
 .site-footer small a { color: inherit; }
 @media (max-width: 700px) {
-    .site-footer .social-icons { margin-left: -11px; }
+    .site-footer .social-icons { margin-inline: -11px; }
     .footer-inner nav { gap: 0 1rem; }
+}
+@media (max-width: 480px) {
+    .footer-inner nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, max(26%, 5.25rem)), 1fr));
+        width: 100%;
+    }
+    .footer-inner nav a { justify-content: flex-start; }
 }

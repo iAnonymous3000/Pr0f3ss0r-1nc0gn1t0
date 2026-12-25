@@ -1,6 +1,7 @@
 ---
 date: "2024-11-19"
 archiveRecord: true
+exactSearchTerms: ["chess and security", "security chess", "chess and cybersecurity"]
 title: "Cyber Security Is a Game of Chess: Strategy, Anticipation, and the Battle of Wits"
 tags: ["cybersecurity", "strategy", "chess", "threat intelligence", "risk management", "incident response", "security", "network security", "information security", "data protection"]
 description: "Explore how the strategic principles of chess apply to cyber security. Learn how anticipation, adaptability, and strategic thinking can help organizations stay ahead in the digital security landscape."

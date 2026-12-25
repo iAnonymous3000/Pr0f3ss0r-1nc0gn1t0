@@ -3,6 +3,7 @@ title: "Zcash and Brave Wallet Tracker"
 description: "A personal tracker for public evidence of Zcash support in Brave Wallet."
 date: 2026-12-23
 recordType: "software"
+summaryDisclosure: "I work at Brave."
 codeRepository: "https://github.com/iAnonymous3000/zcash-brave-wallet-tracker"
 showToc: false
 searchTerms: ["Zcash × Brave Wallet Tracker","Zcash Brave Wallet","ZEC", "Zcash tracker"]

@@ -3,7 +3,7 @@ date: "2025-01-19"
 archiveRecord: true
 title: "Personal Digital Threat Modeling: A Practical Guide to OPSEC for Everyone"
 description: "A comprehensive guide to understanding and implementing personal digital threat modeling and operational security (OPSEC). Learn how to identify your digital assets, assess potential threats, and develop practical strategies to protect yourself."
-tags: [opsec, threat-modeling]
+tags: [opsec, "Threat Modeling"]
 ---
 
 Balancing security, privacy, and usability is one of the first (and trickiest) hurdles you face when improving your digital security. Every new layer of protection usually brings some level of inconvenience—prompting many to give up on privacy tools before they’ve even started.

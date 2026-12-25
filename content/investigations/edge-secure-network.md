@@ -3,6 +3,7 @@ title: "What does Microsoft Edge Secure Network cover?"
 date: 2026-12-23
 weight: 4
 eventMonth: "February 2026"
+summaryDisclosure: "I work at Brave, which sells a competing VPN."
 description: "What a browser’s VPN label tells you about traffic from the rest of your device."
 summary: "I work at Brave, which sells a competing VPN. I explain which connections Edge covers and why heise challenged my original framing."
 searchTerms: ["Microsoft Edge Secure Network", "Edge VPN", "browser privacy"]

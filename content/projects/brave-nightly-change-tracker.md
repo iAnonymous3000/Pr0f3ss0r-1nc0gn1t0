@@ -3,6 +3,7 @@ title: "Brave Nightly Change Tracker"
 description: "A public view of changes relevant to Brave Nightly."
 date: 2026-12-23
 recordType: "software"
+summaryDisclosure: "I work at Brave."
 showToc: false
 searchTerms: ["Nightly tracker","Brave Nightly","brave-core"]
 ---

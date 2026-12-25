@@ -1,6 +1,7 @@
 ---
 date: "2024-11-25"
 archiveRecord: true
+summaryDisclosure: "I work at Brave. This guide predates my work there."
 
 title: "Setting Up a Decentralized Web Presence: A Complete Guide"
 description: "Learn how to create a fully decentralized website using Cloudflare Web3 Gateways and Unstoppable Domains, with step-by-step instructions for building a resilient and censorship-resistant web presence."

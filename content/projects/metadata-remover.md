@@ -6,7 +6,7 @@ recordType: "software"
 codeRepository: "https://github.com/iAnonymous3000/metadata-remover"
 showToc: false
 searchTerms: ["metadata-remover","SecureInChat","EXIF","OSINTech","Indicator","Metadata Remover coverage"]
-role: "Built · Reused by others"
+role: "Built and reused"
 homeSummary: "I built a tool to clean files locally. SecureInChat incorporated the engine into its own file cleaner and recorded the exact version it used."
 ---
 

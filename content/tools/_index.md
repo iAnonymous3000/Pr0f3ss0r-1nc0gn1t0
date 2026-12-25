@@ -1,5 +1,6 @@
 ---
 title: "Tools"
+summaryDisclosure: "I work at Brave and develop Site Behavior Lab."
 description: "A directory of software, services and hardware I evaluate or recommend."
 summary: "A living directory of privacy-focused tools and services."
 date: 2024-10-13T01:17:41+05:30

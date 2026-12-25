@@ -35,8 +35,58 @@ const discovery = [
     ["research/", ["papers"]],
     ["projects/zcash-brave-wallet-tracker/", ["Zcash tracker"]],
     ["investigations/hush-line/", ["Hush Line capstone"]],
-    ["investigations/iphone-shutdown-logs/", ["iPhone shutdown logs"]]
+    ["investigations/iphone-shutdown-logs/", ["iPhone shutdown logs", "The iPhone logs a forensic tool missed"]],
+    ["chess/", ["chess", "Northeastern Chess", "Northeastern Chess Club", "NEU Chess", "Boylston",
+        "Boylston Chess", "Sooraj chess", "Chess tournament", "Sooraj Sathyanarayanan chess", "competitive chess"]],
+    ["blog/security/cyber-security-chess-strategy/", ["chess and security", "security chess",
+        "chess and cybersecurity", "cybersecurity chess"]],
+    ["projects/simplex-verification/", ["SimpleX v6.3.1", "SimpleX verification", "SimpleX server verification",
+        "SimpleX verifier", "SimpleX 6.3.1", "SimpleX server v6.3.1"]],
+    // Shorter queries must not match words inside an exact-only phrase.
+    ["projects/husky-safety-initiative/", ["Northeastern"]],
+    ["tools/messaging/simplex-chat/", ["SimpleX"]]
 ];
+
+function checkPortfolio(read, prefix) {
+    const home = read("index.html");
+    const links = text => Array.from(text.matchAll(/<a [^>]*?\bhref=["']?([^"'\s>]+)/g), m => m[1]);
+    const primary = home.match(/<ul id=["']?primary-links["']?>[\s\S]*?<\/ul>/)[0];
+    assert.deepEqual(links(primary), ["investigations", "projects", "research", "blog", "tools", "chess",
+        "about", "search"].map(slug => prefix + slug + "/"));
+    assert.ok(!home.includes("images/records.svg"));
+    const profile = home.match(/<nav class=["']?intro-nav\b[\s\S]*?<\/nav>/)[0];
+    assert.deepEqual(links(profile), [prefix + "about/", "https://github.com/iAnonymous3000",
+        prefix + "research/#publications"]);
+    const work = home.match(/<section class=["']?work\b[\s\S]*?<\/section>/)[0];
+    assert.deepEqual(links(work), ["investigations/cdc-privacy-notice/", "projects/metadata-remover/",
+        "projects/simplex-verification/", "investigations/", "projects/"].map(path => prefix + path));
+    for (const file of ["blog/index.html", "about/index.html"]) {
+        const main = read(file).match(/<main\b[\s\S]*?<\/main>/)[0];
+        assert.ok(links(main).includes(prefix + "chess/"), file);
+    }
+    assert.ok(read("llms.txt").includes("(https://profincognito.me/chess/)"));
+    const chess = read("chess/index.html");
+    assert.equal(chess.split("Strategic Advisor").length - 1, 1);
+    for (const path of ["files/event/916/standings", "files/event/916/wallchart", "events/916/"]) {
+        const index = chess.indexOf("https://boylstonchess.org/" + path);
+        assert.ok(index >= 0 && index < chess.indexOf("chess-photo"), path);
+    }
+    const photos = chess.match(/<img [^>]*\/images\/chess\/[^>]*>/g);
+    assert.equal(photos.length, 2);
+    for (const img of photos) {
+        assert.ok(img.includes(prefix + "images/chess/"));
+        assert.match(img, /srcset="[^"]+\.webp 400w, [^"]+\.webp 800w"/);
+        assert.match(img, /\bwidth=["']?400["']? height=["']?\d+/);
+    }
+    const archive = read("chess/lichess-foss-revolution/index.html");
+    assert.ok(archive.includes("November 2024") && archive.includes("December 25, 2026"));
+    assert.ok(archive.includes("https://lichess.org/features") && archive.includes("https://lichess.org/privacy"));
+    const feed = read("chess/index.xml");
+    for (const name of ["chess-movies-shows", "lichess-foss-revolution"]) {
+        assert.ok(feed.includes(prefix + "chess/" + name + "/</link>"));
+        assert.ok(!read("index.xml").includes(prefix + "chess/" + name + "/</link>"));
+    }
+}
 
 // Match the identity and the author order across the formats a reader can retrieve.
 function checkMetadata(read, prefix) {
@@ -121,12 +171,44 @@ function checkDisclosures(read, prefix, rows, search) {
         .find(item => item.includes("/projects/site-behavior-lab/</link>"));
     once(profile.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/)?.[1], "I work at Brave.", "Lab profile");
 
+    const mainFeed = read("index.xml").match(/<item>[\s\S]*?<\/item>/g);
+    for (const path of [
+        "investigations/edge-secure-network", "investigations/cdc-privacy-notice",
+        "blog/privacy/the-truth-about-vpns", "blog/security/brave-safe-browsing",
+        "blog/security/browser-engine-security-comparison", "blog/security/secureblue",
+        "projects/bookmark-pilot", "projects/brave-nightly-change-tracker", "projects/zcash-brave-wallet-tracker",
+        "projects/into-the-cyberverse", "projects/web3"
+    ]) {
+        const url = prefix + path + "/";
+        const row = rows.find(item => item.permalink === url);
+        const entry = mainFeed.find(item => item.includes(url + "</link>"));
+        const summary = entry.match(/<description>([\s\S]*?)<\/description>/)[1];
+        const body = entry.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/)[1];
+        assert.ok(row.affiliation.includes("work at Brave") && summary.includes(row.affiliation), url);
+        if (path.endsWith("/edge-secure-network")) {
+            assert.equal(row.affiliation, "I work at Brave, which sells a competing VPN.");
+        }
+        for (const excerpt of [row.affiliation + row.summary, summary, body]) {
+            assert.equal(excerpt.split("work at Brave").length - 1, 1, url);
+        }
+    }
+
     const withoutNotes = createSearch(rows.map(({ affiliation, ...rest }) => rest), Fuse);
-    for (const query of ["Brave", "work at Brave", "I build this tool"]) {
+    for (const query of ["Brave", "work at Brave", "I build this tool", "competing VPN", "Edge VPN"]) {
         const links = results => results.map(item => item.permalink);
         assert.deepEqual(links(search(query)), links(withoutNotes(query)), "Disclosure affected ranking for " + query);
     }
 }
+
+// Hugo can pick different display names when multiple tag spellings share a URL.
+function tagLabels(directory) {
+    const html = readFileSync(join(directory, "tags/index.html"), "utf8");
+    const list = html.match(/<ul class=["']?terms-tags["']?>[\s\S]*?<\/ul>/)[0];
+    return Array.from(list.matchAll(/<a [^>]+>(.*?)\s*<sup>/g), match => match[1]);
+}
+const tags = tagLabels(primary);
+assert.ok(tags.length > 0);
+assert.deepEqual(tagLabels(mirror), tags, "Tag labels differ between primary and mirror");
 
 for (const [directory, prefix] of [[primary, "/"], [mirror, "/Pr0f3ss0r-1nc0gn1t0/"]]) {
     const read = file => readFileSync(join(directory, file), "utf8");
@@ -169,6 +251,7 @@ for (const [directory, prefix] of [[primary, "/"], [mirror, "/Pr0f3ss0r-1nc0gn1t
     for (const [target, queries] of discovery) {
         for (const query of queries) assert.equal(first(query), prefix + target, query);
     }
+    checkPortfolio(read, prefix);
     checkDisclosures(read, prefix, rows, search);
     checkMetadata(read, prefix);
 

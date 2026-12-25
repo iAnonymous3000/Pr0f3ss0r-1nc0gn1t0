@@ -1,15 +1,16 @@
 ---
 date: "2024-12-10"
 archiveRecord: true
+summaryDisclosure: "I work at Brave, which offers a competing VPN. This article predates my work there."
 title: "The Truth About VPNs: Untangling the Hype, the Lies, and the Reality"
 description: "A comprehensive technical analysis of VPN technology, privacy myths, security implications, and how to evaluate VPN providers beyond marketing claims."
 tags:
   - VPN
-  - Privacy
-  - Security
+  - privacy
+  - security
   - Anonymity
   - HTTPS
-  - Encryption
+  - encryption
   - Networking
   - Threat Modeling
   - DNS

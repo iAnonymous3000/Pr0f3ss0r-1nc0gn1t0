@@ -39,7 +39,7 @@
 {{- end }}
 
 {{- if gt $toolCount 0 }}
-  <section class="tools-filter" aria-label="Tool finder" data-tools-filter-root>
+  <section class="tools-filter" aria-label="Tool finder" data-tools-filter-root hidden>
     <label class="tools-filter-label" for="tools-filter-input">Find tools</label>
     <div class="tools-filter-control">
       <input
@@ -73,7 +73,7 @@
       <label class="tools-sort-label" for="tools-sort-mode">Sort results</label>
       <select id="tools-sort-mode" class="tools-sort-select" data-tools-sort-mode>
         <option value="relevance">Relevance</option>
-        <option value="az">Name (A-Z)</option>
+        <option value="az">Name (A–Z{{ if $isRoot }} per category{{ end }})</option>
       </select>
     </div>
   </section>

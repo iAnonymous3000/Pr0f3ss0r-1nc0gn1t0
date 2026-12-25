@@ -5,176 +5,65 @@ title: "Lichess: The Open Source Revolution in Chess"
 draft: false
 tags: ["lichess", "open-source", "chess", "programming", "scala", "privacy", "community"]
 chess_category: "platform"
-description: "A deep dive into the world's largest open-source chess platform, its impact, and how you can contribute to its future"
+description: "How to review a game on Lichess, what its free analysis includes and how to contribute to the project."
 ---
 
 <span id="lichess-how-the-open-source-community-is-revolutionizing-chess"></span>
 
-_A deep dive into the world's most popular open-source chess platform, its impact, and how you can be part of its future._
+> **Correction, December 25, 2026.** I described all analysis as unlimited and overstated the privacy protections. The [analysis board is unlimited, but deep server analysis has a daily limit](https://lichess.org/features). Lichess runs without ads. Its [privacy policy](https://lichess.org/privacy) explains how it handles IP addresses and session cookies. I also removed an unverified quote, unsourced usage figures and broad comparisons with other services.
 
-## The Chess Revolution
+## Reviewing a game on Lichess {#the-chess-revolution}
 
-In 2010, a programmer named [Thibault Duplessis](https://lichess.org/@/thibault) had a simple yet powerful vision: create a chess platform that would be completely free, open-source, and accessible to everyone. Today, that vision has evolved into Lichess (pronounced "lee-chess"), a platform that serves millions of players daily and hosts billions of games annually. The name itself reflects its technical roots: "lila" = **li**chess in Sca**la**.
+Where did your plan stop working? Put the position on the [analysis board](https://lichess.org/analysis), try a different move and look for your opponent’s best reply. You can share that position with a teammate and work through the alternatives together for free.
 
-> "Lichess started as a weekend project. I never imagined it would become what it is today – a platform that makes high-level chess accessible to everyone, everywhere." - Thibault Duplessis, Lichess Founder
+[The project’s history](https://lichess.org/about) traces Lichess back to a hobby project Thibault Duplessis started in 2010. Volunteers and donations help keep it free. The code is open for anyone to read.
 
-## Why Lichess Matters
+<span id="the-numbers-tell-the-story"></span>
 
-In a world where most chess platforms lock advanced features behind paywalls, Lichess stands apart with its commitment to being completely free and open source. This isn't just about chess – it's about democratizing access to knowledge and tools that were once available only to elite players.
+## Two ways to review a game {#why-lichess-matters}
 
-### The Numbers Tell the Story
-- Over 10 billion games played
-- 9+ million monthly active users
-- Available in 140+ languages
-- 1200+ daily analysis hours contributed
-- 350+ code contributors
-- $0 cost to users for all features
+<span id="what-makes-lichess-different"></span>
+<span id="feature-comparison-with-other-platforms"></span>
+<span id="lichess"></span>
+<span id="commercial-platforms"></span>
 
-## What Makes Lichess Different
+- **Explore a position.** Move the pieces yourself and turn on Stockfish to check a line. You can do this as often as you like on the analysis board.
+- **Request a review of the whole game.** Deep server analysis looks through the moves for you. Lichess limits how many games you can submit each day. The [feature list](https://lichess.org/features) gives the current allowance.
 
-### 1. True Open Source Foundation
-```bash
-# The entire platform is open source
-git clone https://github.com/lichess-org/lila.git
-cd lila
+<span id="2-community-powered-analysis"></span>
 
-# Even the analysis engine is open
-git clone https://github.com/niklasf/fishnet.git
-cd fishnet
-```
+The difference matters when you have several games to review after a tournament. You can still work through a position yourself after you reach the daily limit.
 
-### 2. Community-Powered Analysis
-Every day, thousands of volunteers share their computing power through the Fishnet network, providing free computer analysis to players worldwide. This distributed system allows Lichess to offer unlimited analysis – a feature that usually costs money on other platforms.
+## What the site collects {#3-privacy-first-approach}
 
-### 3. Privacy-First Approach
-- No advertisements
-- No user tracking
-- No data selling
-- No premium features
-- No hidden costs
+The [project says it runs without advertising](https://lichess.org/about). Its [privacy policy](https://lichess.org/privacy) says the host collects your IP address when you connect. It also explains how session cookies keep you signed in as you move from one page to another. Those are separate questions from how the site pays its bills.
 
-## Technical Architecture
+## How the software fits together {#technical-architecture}
 
-![tech-architecture](/images/content/chess-lichess-foss-revolution-b7a3b2f8-b6b1-4f24-bbff-9ec47edc0a4c.png)
+<span id="1-true-open-source-foundation"></span>
+<span id="open-source-community"></span>
+<span id="technical-impact"></span>
 
+The [source directory](https://lichess.org/source) is a good starting point if you are curious about a particular feature. The [main application](https://github.com/lichess-org/lila) includes the website and its Scala backend. The [chess rules library](https://github.com/lichess-org/scalachess) handles moves and variants. [Fishnet](https://github.com/lichess-org/fishnet) distributes computer analysis across machines contributed by volunteers.
 
-The platform is built on a modern, scalable stack:
-- Backend: Scala with Play Framework
-- Frontend: TypeScript and Mithril.js
-- Database: MongoDB and Redis
-- Real-time: WebSocket
-- Analysis: Distributed Stockfish instances
+## How to contribute
 
-## Feature Comparison with Other Platforms
+<span id="1-development-environment-setup"></span>
+<span id="2-running-a-fishnet-node"></span>
+<span id="3-non-code-contributions"></span>
 
-### Lichess
-- Analysis: Unlimited free analysis
-- Cost: Completely free
-- Open Source: Yes
-- Privacy: Full privacy protection
-- Tournaments: Free unlimited access
-- Learning Tools: Free comprehensive tools
-- Mobile App: Full-featured free app
+- **Write code.** Follow the [project’s development instructions](https://github.com/lichess-org/lila) for the current prerequisites and setup.
+- **Share computing time.** Read the [Fishnet client instructions](https://github.com/lichess-org/fishnet) before deciding how much processing power to offer.
+- **Help with translations or broadcasts.** The [contributor guide](https://lichess.org/help/contribute) explains where to submit translations and how volunteers maintain live coverage.
 
-### Commercial Platforms
-- Analysis: Limited or paid
-- Cost: Freemium or subscription-based
-- Open Source: No
-- Privacy: Limited protections
-- Tournaments: Often paywalled
-- Learning Tools: Premium features
-- Mobile App: Varies by platform
+<span id="platform-impact--community-growth"></span>
+<span id="educational-access"></span>
+<span id="tournament-platform"></span>
+<span id="resources"></span>
+<span id="call-to-action"></span>
 
-## How to Contribute
+## Getting started
 
-### 1. Development Environment Setup
-```bash
-# Prerequisites
-sudo apt-get install mongodb-org nodejs git python3 java-11-openjdk
+Try a [tactical puzzle](https://lichess.org/training), watch a [tournament](https://lichess.org/tournament) or open a [study](https://lichess.org/study) to annotate a game. If you prefer to build your own tools, the [API documentation](https://lichess.org/api) and [open game database](https://database.lichess.org/) are useful places to start.
 
-# Clone and run
-git clone https://github.com/lichess-org/lila.git
-cd lila
-./ui/build
-sbt run
-```
-
-### 2. Running a Fishnet Node
-```bash
-# Contribute to the analysis network
-git clone https://github.com/niklasf/fishnet.git
-cd fishnet
-cargo run --release
-```
-
-### 3. Non-Code Contributions
-- Translations via Crowdin
-- Community moderation
-- Bug reporting and testing
-- Documentation improvements
-- Creating educational content
-
-## Platform Impact & Community Growth
-
-Lichess has transformed online chess by offering a free, open-source platform that serves millions globally. Here’s how it stands out:
-
-### Educational Access
-Lichess provides free tools for all players, including:
-- Unlimited puzzles, game analysis, and an opening explorer
-- A study feature for creating and sharing lessons
-- Position training against AI  
-
-These tools make high-quality chess education accessible to everyone. ([source](https://lichess.org/training))
-
-### Tournament Platform
-Lichess is a major hub for competitive online chess:
-- Hosts Arena, Swiss, and simultaneous tournaments
-- Offers private tournaments for clubs and schools
-- Runs regular titled player events  
-
-Built-in anti-cheating measures ensure fair play. ([source](https://lichess.org/tournament))
-
-### Open Source Community
-Lichess’s open-source model encourages global collaboration:
-- 400+ contributors on GitHub ([source](https://github.com/lichess-org))
-- AGPL-licensed code and an active developer Discord
-
-Regular user contributions reflect a transparent and evolving platform.
-
-### Technical Impact
-Lichess has advanced chess tech with:
-- A public API for developers, a distributed analysis network, and real-time event broadcasting
-- An open game database supporting research and innovation
-
-These features demonstrate Lichess’s commitment to a free, community-driven chess experience, backed by a transparent, open-source approach.
-
-## Getting Started
-
-1. **As a Player**
-   - Visit [lichess.org](https://lichess.org)
-   - No registration required to play
-   - Full access to all features
-
-2. **As a Developer**
-   - Check GitHub issues
-   - Join Discord community
-   - Review contribution guidelines
-
-3. **As a Contributor**
-   - Run a Fishnet node
-   - Help with translations
-   - Create educational content
-
-## Resources
-- [GitHub Repository](https://github.com/lichess-org/lila)
-- [Development Wiki](https://github.com/lichess-org/lila/wiki)
-- [API Documentation](https://lichess.org/api)
-- [Community Discord](https://discord.gg/lichess)
-
-## Call to Action
-
-Lichess proves that a community-driven, open-source project can revolutionize an entire field. Whether you're a developer, chess enthusiast, or someone who believes in open source, there's a place for you in this revolution.
-
-Join us in keeping chess free, open, and accessible to everyone.
-
----
+My suggestion is to pick one position from your last game. Write down the move you would play now and the strongest reply you can see. Then turn on the engine. If you missed a reply, you have found something specific to practice.

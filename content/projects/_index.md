@@ -1,5 +1,6 @@
 ---
 title: "Projects"
+summaryDisclosure: "I work at Brave."
 seoTitle: "Software, contributions and security guides"
 description: "Software I build, changes I contribute to other projects and practical guides I write."
 searchTerms: ["PrivacyPack", "GrapheneOS guide", "Kagi", "Ente Auth", "Kagi documentation", "dep-scan", "OWASP dep-scan"]

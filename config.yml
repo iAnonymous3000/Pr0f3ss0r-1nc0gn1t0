@@ -32,6 +32,13 @@ module:
     # Reuse the declared site icon for clients that request /favicon.ico.
     - source: static/images/favicon/favicon.ico
       target: static/favicon.ico
+    # Process only the two Chess photos. Their original static URLs stay valid.
+    - source: assets
+      target: assets
+    - source: static/images/content
+      target: assets/images/chess
+      files:
+        - "chess-_index-*.png"
 
 # Production Settings
 buildDrafts: false
@@ -125,7 +132,8 @@ params:
     favicon32x32: "images/favicon/favicon-32x32.png"
     apple_touch_icon: "images/favicon/apple-touch-icon.png"
     safari_pinned_tab: "safari-pinned-tab.svg"
-    theme_color: "#1b1d1e"
+    theme_color: "#191919"
+    msapplication_TileColor: "#191919"
 
   # Social Icons Configuration
   socialIcons:
@@ -199,6 +207,10 @@ menu:
       name: Tools
       pageRef: /tools
       weight: 50
+    - identifier: chess
+      name: Chess
+      pageRef: /chess
+      weight: 55
     - identifier: about
       name: About
       pageRef: /about

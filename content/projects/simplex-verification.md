@@ -8,6 +8,7 @@ eventMonth: "March 2025"
 description: "The release team published my independent build verification alongside the server release."
 summary: "I independently reproduced the SimpleX server build for v6.3.1. The release notes name me as a verifier and the project publishes my checksum signature."
 searchTerms: ["SimpleX Chat", "SimpleX server", "v6.3.1", "simplexmq"]
+exactSearchTerms: ["SimpleX v6.3.1", "SimpleX verification", "SimpleX server verification", "SimpleX 6.3.1"]
 showToc: false
 ---
 

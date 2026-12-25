@@ -2,7 +2,14 @@
   <div>
     <h1 id="intro-name">{{ .Title }}</h1>
     {{ .Content }}
-    <span class="byline">Program Manager at Brave <span aria-hidden="true">·</span> <a href="{{ "about/" | relURL }}">About me <span aria-hidden="true">↗</span></a></span>
+    <div class="byline">
+      <span class="role">Program Manager at Brave</span>
+      <nav class="intro-nav" aria-label="Profile">
+        <a href="{{ "about/" | relURL }}">About me</a>
+        <a href="https://github.com/{{ site.Params.githubUsername }}" rel="me">GitHub</a>
+        <a href="{{ "research/" | relURL }}#publications">Publications</a>
+      </nav>
+    </div>
   </div>
   {{- with site.Params.profileMode }}
   <img class="portrait" src="{{ .imageUrl | relURL }}" width="{{ .imageWidth }}" height="{{ .imageHeight }}" alt="">
@@ -11,30 +18,24 @@
 
 {{- with site.GetPage .Params.featured }}
 <article class="featured" aria-labelledby="featured-title">
-  <div class="feature-copy">
-    <p class="eyebrow">Featured investigation <span aria-hidden="true">/</span> {{ .Params.eventMonth }}</p>
-    <h2 id="featured-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    <p>{{ .Params.summary }}</p>
-    <div class="feature-links">
-      <a href="{{ .RelPermalink }}" class="primary-action">Read the investigation <span aria-hidden="true">→</span></a>
-      <div class="proof" aria-label="Source links">
-        {{- range .Params.evidence }}
-        <a href="{{ .url }}">{{ .label }}</a>
-        {{- end }}
-      </div>
-    </div>
+  <p class="eyebrow">Featured investigation <span aria-hidden="true">/</span> {{ .Params.eventMonth }}</p>
+  <h2 id="featured-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Params.summary }}</p>
+  <div class="feature-links">
+    <a href="{{ .RelPermalink }}" class="primary-action">Read the investigation <span aria-hidden="true">→</span></a>
+    <nav class="proof" aria-label="Source links">
+      {{- range .Params.evidence }}
+      <a href="{{ .url }}">{{ .label }}</a>
+      {{- end }}
+    </nav>
   </div>
-  <img class="feature-art" width="320" height="280" alt="" src="{{ "images/records.svg" | relURL }}">
 </article>
 {{- else }}{{ errorf "Missing featured investigation on the homepage" }}
 {{- end }}
 
 <section class="work" id="software-you-can-inspect" aria-labelledby="work-title">
-  <div class="section-line">
-    <h2 id="work-title">Selected work</h2>
-    <a href="{{ "projects/" | relURL }}">All projects <span aria-hidden="true">→</span></a>
-  </div>
-  {{- range slice "/investigations/cdc-privacy-notice" "/projects/metadata-remover" "/investigations/loupe" "/investigations/hush-line" "/projects/simplex-verification" }}
+  <h2 id="work-title">Selected work</h2>
+  {{- range slice "/investigations/cdc-privacy-notice" "/projects/metadata-remover" "/projects/simplex-verification" }}
   {{- with site.GetPage . }}
   <article class="work-row">
     <div><span class="eyebrow">{{ .Params.role }}</span>
@@ -46,18 +47,23 @@
   {{- else }}{{ errorf "Missing selected work %s" . }}
   {{- end }}
   {{- end }}
+  <nav class="work-links" aria-label="Explore all work">
+    <a href="{{ "investigations/" | relURL }}">All investigations <span aria-hidden="true">→</span></a>
+    <a href="{{ "projects/" | relURL }}">All projects <span aria-hidden="true">→</span></a>
+  </nav>
 </section>
 
 <div class="more-work">
   <section id="contributions-and-practical-guidance">
     <h2>Teaching and community</h2>
-    <p>I founded null NEU at Northeastern University and taught digital forensics and incident response at Lasell University.</p>
-    <a href="{{ "about/" | relURL }}#teaching-and-community">Teaching and talks <span aria-hidden="true">→</span></a>
+    <p>I served as adjunct faculty at Lasell University and led null NEU at Northeastern University.</p>
+    <a href="{{ "about/" | relURL }}#teaching-and-community">Teaching and talks</a>
   </section>
   <section id="research-with-original-sources">
     <h2>Research and writing</h2>
     <p>My coauthors and I study how to isolate workloads in edge computing and how to adapt transaction checks to risk.</p>
-    <a href="{{ "research/" | relURL }}#publications">Publications <span aria-hidden="true">→</span></a>
-    <a href="{{ "about/" | relURL }}#selected-coverage-and-acknowledgements">Press coverage <span aria-hidden="true">→</span></a>
+    <a href="{{ "research/" | relURL }}#publications">Publications</a>
+    <a href="{{ "blog/" | relURL }}">Writing</a>
+    <a href="{{ "about/" | relURL }}#selected-coverage-and-acknowledgements">Press coverage</a>
   </section>
 </div>
