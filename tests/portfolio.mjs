@@ -279,6 +279,9 @@ for (const [directory, prefix] of [[primary, "/"], [mirror, "/Pr0f3ss0r-1nc0gn1t
     assert.ok(homepage.includes("mvt-project/mvt/pull/834"));
     for (const page of ["", "contact/", "privacy/", "search/", "research/", "projects/", "tools/"]) {
         const text = read(page + "index.html");
+        const brand = text.match(/<a class=["']?brand\b[^>]*>([\s\S]*?)<\/a>/);
+        assert.ok(brand, page + " home link");
+        assert.equal(brand[1].replace(/<img\b[^>]*>/, "").trim(), "Professor Incognito", page);
         assert.equal((text.match(/<h1\b/g) ?? []).length, 1, page);
         assert.match(text, /aria-controls=["']?primary-links/);
         assert.doesNotMatch(text, /<script(?![^>]*\b(?:src=|type=["']?application\/ld\+json))[^>]*>/i);

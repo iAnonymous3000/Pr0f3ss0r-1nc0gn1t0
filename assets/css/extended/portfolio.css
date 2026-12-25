@@ -64,9 +64,11 @@ body [hidden] { display: none !important; }
     gap: .5rem;
 }
 .brand {
-    font-weight: 700;
-    letter-spacing: -.035em;
-    font-size: 1.25rem;
+    font-family: var(--mono);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -.055em;
+    line-height: 1.1;
     margin-right: auto;
 }
 .brand img { border-radius: 50%; }
@@ -283,8 +285,10 @@ body [hidden] { display: none !important; }
     .more-work a { font-size: .93rem; }
     .more-work a:not(:last-child) { margin-right: .8rem; }
 }
+@media (max-width: 400px) {
+    .brand { font-size: 1rem; }
+}
 @media (max-width: 380px) {
-    .brand { font-size: 1.075rem; }
     .brand img { width: 26px; height: 26px; }
     .menu-toggle { font-size: .87rem; padding-inline: .15rem; }
     .intro p { font-size: 1rem; }
@@ -292,6 +296,11 @@ body [hidden] { display: none !important; }
     .featured h2 { font-size: 1.61rem; }
     .feature-links { margin-top: .75rem; }
     .eyebrow { font-size: .65rem; }
+}
+@media (max-width: 350px) {
+    .brand { font-size: .9375rem; }
+    .menu-toggle { min-width: 44px; }
+    .menu-toggle svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
     html, body { scroll-behavior: auto; }

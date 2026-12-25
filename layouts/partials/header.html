@@ -18,7 +18,7 @@
   <nav class="site-nav" aria-label="Main">
     <a class="brand" href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>
       <img src="{{ site.Params.label.icon | relURL }}" width="33" height="33" alt="">
-      {{ site.Params.label.text }}
+      {{ site.Params.label.wordmark | default site.Params.label.text }}
     </a>
     {{- if not site.Params.disableThemeToggle }}
     <button hidden type="button" id="theme-toggle" accesskey="t" aria-label="Toggle dark theme" title="Toggle dark theme (Alt + T)">

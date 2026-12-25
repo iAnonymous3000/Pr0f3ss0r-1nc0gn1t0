@@ -106,6 +106,7 @@ params:
 # Site Label
   label:
     text: "ProfIncognito"
+    wordmark: "Professor Incognito"
     icon: "images/favicon/favicon-45x45.png"
 
   # Repository Info
