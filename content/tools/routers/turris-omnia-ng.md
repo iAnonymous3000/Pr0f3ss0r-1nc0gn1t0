@@ -23,7 +23,7 @@ The [manufacturer's manual, hosted by a distributor](https://download.discomp.cz
 | Authorized US seller and complete US price | Not established. The [launch announcement](https://www.nic.cz/page/4581/bezpecny-open-source-router-turris-omnia-ng-je-v-prodeji/) identifies a Czech purchasing route. |
 | FCC authorization | Not established for the exact finished Wi-Fi configuration. This is an evidence gap, not a finding that authorization does not exist. |
 | US warranty process | Not established: warranty provider, return destination, shipping costs, and US coverage remain unverified. |
-| Support channel | [Official email support](https://docs.turris.cz/basics/support/#turris-support) is available at tech.support@turris.cz for hardware and serious supported-software issues; it is not 24/7. No US-specific service arrangement was confirmed. |
+| Support channel | [Official email support](https://docs.turris.cz/basics/support/#turris-support) is available at <!--email_off--><tech.support@turris.cz><!--/email_off--> for hardware and serious supported-software issues; it is not 24/7. No US-specific service arrangement was confirmed. |
 | Current maintenance | [Turris OS 9.1.1](https://github.com/turris-cz/os-build/tags) includes a kernel security fix backported to Omnia NG. |
 | Future security support | [Conditional commitment](https://docs.turris.cz/#updates) while Linux supports the hardware. No calendar support-until date or guaranteed remaining term was established. |
 

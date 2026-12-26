@@ -292,6 +292,12 @@ build:
   writeStats: false
   cacheDir: tmp/hugo_cache
 
+# Preserve Cloudflare's per-address opt-out around public mailto links during minification.
+minify:
+  tdewolff:
+    html:
+      templateDelims: ['<!--email_off-->', '<!--/email_off-->']
+
 # Asset Pipeline
 assets:
   disableFingerprinting: false

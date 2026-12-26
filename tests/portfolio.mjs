@@ -200,6 +200,25 @@ function checkDisclosures(read, prefix, rows, search) {
     }
 }
 
+function checkToolLinks(read) {
+    // Voice commands should work with the visible label on both card layouts.
+    for (const path of ["tools/index.html", "tools/browsers/index.html"]) {
+        const cards = read(path).match(/<article\b[^>]*\bdata-tool-card\b[\s\S]*?<\/article>/g);
+        const visits = cards.filter(card => card.includes("tool-card-visit"));
+        assert.ok(visits.length, path);
+        for (const card of visits) {
+            const title = card.match(/<h[23] [^>]*><a [^>]*>(.*?)<\/a>/)[1];
+            const link = card.match(/<a [^>]*\btool-card-visit\b[^>]*>(.*?)<\/a>/);
+            assert.equal(link[1], "Visit site", title);
+            assert.ok(link[0].includes('aria-label="Visit site for ' + title + '"'), title);
+        }
+    }
+
+    // Cloudflare needs both markers in the minified page to leave this mailto usable without JS.
+    const router = read("tools/routers/turris-omnia-ng/index.html");
+    assert.match(router, /<!--email_off--><a href=["']?mailto:tech\.support@turris\.cz["']?>tech\.support@turris\.cz<\/a><!--\/email_off-->/);
+}
+
 // Hugo can pick different display names when multiple tag spellings share a URL.
 function tagLabels(directory) {
     const html = readFileSync(join(directory, "tags/index.html"), "utf8");
@@ -252,6 +271,7 @@ for (const [directory, prefix] of [[primary, "/"], [mirror, "/Pr0f3ss0r-1nc0gn1t
         for (const query of queries) assert.equal(first(query), prefix + target, query);
     }
     checkPortfolio(read, prefix);
+    checkToolLinks(read);
     checkDisclosures(read, prefix, rows, search);
     checkMetadata(read, prefix);
 
