@@ -1,24 +1,19 @@
 ---
 title: "Bitchat"
-description: "Peer-to-peer messenger for Bluetooth mesh and Nostr chat"
+description: "Chat over Bluetooth without internet. Nearby observers may recognize the same device across encounters."
 date: 2026-05-20T09:20:58-07:00
 draft: false
 image: "/images/tools/bitchat-logo.png"
 linkToTool: "https://bitchat.free/"
 recommendationLabel: "Off-grid pick"
 statusLabels:
+  - "⚠ Tracking risk"
   - "Experimental"
-  - "Advanced"
 weight: 40
 ---
-Bitchat is an open-source peer-to-peer messenger built for local communication when internet access is unreliable, censored, or unavailable. Key features include:
 
-- Bluetooth Low Energy mesh messaging with nearby peer discovery and multi-hop relay
-- No phone number, account, or central server required
-- End-to-end encrypted private messages
-- Nostr support for internet-based reach beyond the local Bluetooth mesh
-- Native iOS, macOS, and Android apps with public source code on [GitHub](https://github.com/permissionlesstech/bitchat)
+When the internet is down, Bitchat can relay messages over Bluetooth through nearby devices running the app. You don't need an account or phone number. Range depends on who is nearby, so test it with your group before an outage. [Nostr chat](https://github.com/permissionlesstech/bitchat) needs an internet connection.
 
-Use Bitchat when off-grid, local, or censorship-resistant messaging matters more than mainstream convenience. For everyday encrypted messaging with a broader contact base, Signal is still the easier default.
+**Private messages are encrypted. Your presence can still be visible.** Bitchat's [privacy assessment](https://raw.githubusercontent.com/permissionlesstech/bitchat/main/docs/privacy-assessment.md) describes stable identifiers in Bluetooth messages. Someone nearby could recognize the same device at different times or places without reading the conversation.
 
-Treat Bitchat as an off-grid and local-resilience tool, not a general Signal replacement. It may be useful when nearby local communication matters more than mainstream reach, but high-risk users should verify current audits, protocol documentation, device exposure risks, and operational-security assumptions before relying on it.
+If being identified at a location could put you at risk, don't rely on Bitchat to conceal your presence.

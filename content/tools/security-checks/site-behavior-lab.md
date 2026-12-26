@@ -1,7 +1,7 @@
 ---
 title: "Site Behavior Lab"
 seoTitle: "Site Behavior Lab in the tools directory"
-description: "Inspect website requests, cookies, and browser signals from one controlled visit"
+description: "Public URLs only. Inspect website requests, cookies and browser activity. Anyone with a live report link can read it."
 date: 2026-10-06T00:00:00-07:00
 draft: false
 builtByAuthor: true
@@ -11,6 +11,8 @@ statusLabels:
   - "One visit per condition"
   - "No published detector accuracy"
 ---
+
+Even a site name or path can identify someone. Keep private links out of the hosted scanner. [Live v3 reports expire after seven days](https://sitebehavior.org/privacy/). Anyone with the link can open a report until then. The published research collection has separate retention rules.
 
 Site Behavior Lab visits a public website in controlled Chromium and connects its findings to recorded evidence. [My project notes]({{< relref "/projects/site-behavior-lab.md" >}}) explain its scope and show an example of a correction.
 
@@ -26,7 +28,7 @@ Limits:
 
 - Each report describes one automated visit per condition. Region, browser, login state, bot detection, consent, time, and incomplete capture can change the result. A failed load is not a clean result.
 - Detectors have no published precision or recall for the current release. Findings require independent corroboration and do not establish a site's overall privacy or legal compliance.
-- The hosted scanner receives the target address and options. Live share reports expire under its retention policy; the curated public corpus follows separate rules. Cloudflare provides hosting and abuse checks, processing your IP for those checks. Use public URLs and review the data-handling policy before scanning.
+- The hosted scanner receives the target address and options. Cloudflare processes your IP address for abuse checks. Use the separate investigation desk to open a saved file locally. Review what you share before sending evidence to an AI provider.
 
 Sources:
 

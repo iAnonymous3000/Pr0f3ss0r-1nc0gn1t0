@@ -1,6 +1,6 @@
 ---
 title: "1Password"
-description: "Mature password manager with strong usability and secret key protection"
+description: "Password manager with Secret Key protection. Recovery codes require access to your email."
 date: 2026-04-20T07:00:00-07:00
 draft: false
 image: "/images/tools/1password-logo.jpg"
@@ -13,3 +13,5 @@ weight: 10
 - Passkey support
 - Shared vaults for families and teams
 - Watchtower-style security alerts and account hygiene guidance
+
+Store your [Emergency Kit](https://support.1password.com/secret-key-security/) securely. To use a [recovery code](https://support.1password.com/recovery-codes/), you also need access to your account email. Check that you can open that mailbox if you're locked out of 1Password.

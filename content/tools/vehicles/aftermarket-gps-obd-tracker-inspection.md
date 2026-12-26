@@ -11,15 +11,16 @@ statusLabels:
 weight: 6
 ---
 
-Factory telematics is only one path. A used car can be factory-clean and still carry a tracker from a dealer, lender, fleet operator, rental company, insurer, or prior owner.
+**If you suspect someone is monitoring you**, changes to the car or its accounts could alert them or erase evidence. If it's safe, use a device they can't access to [make a safety plan with a trusted advocate](https://www.techsafety.org/connected-cars-privacy) before changing anything.
 
-Inspect high-probability locations:
+A used car can have a tracker from a dealer, lender, fleet operator, rental company, insurer or prior owner even if the factory never fitted a modem.
+
+## What a technician can check before purchase
 
 - OBD-II port and any pass-through dongle behind or near it
 - Under-dash wiring, fuse taps, knee panels, and steering-column trim
 - Battery terminals and suspicious inline power leads
 - Glovebox, center console, seat rails, spare-tire area, trunk side panels, and cargo trim
 - Dealer-installed modules, unlabeled black boxes, relays, antennas, or non-factory zip-tied wiring
-- Former rental, fleet, repossession, buy-here-pay-here, delivery, and work-truck histories
 
-If you find a device, identify it before removal so you do not disable an alarm, remote-start unit, ignition interlock, or required finance hardware on a vehicle that is not fully yours. On a purchased vehicle, photograph the install, remove it cleanly, and check that no account or app remains paired to the car.
+If you find an unfamiliar device, leave it in place until a qualified technician identifies it. It could be an alarm, remote starter, ignition interlock or equipment required under a finance agreement. If you suspect stalking, preserve information only when it is safe to do so.

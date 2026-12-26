@@ -11,8 +11,8 @@ statusLabels:
 weight: 50
 ---
 
-The fifth-generation 4Runner is not uniformly clean. Safety Connect was standard factory hardware on the 2010 Limited and optional on other trims through the generation, which is why 2010-2019 4Runners appear on Toyota's [3G retirement list](https://www.toyota.com/audio-multimedia/support/3g-faq/) with the note that Safety Connect varies by model. The targets are SR5 and Trail/TRD trims verified without the option: inspect for the SOS button, run the VIN. Avoid the Limited unless you are deliberately accepting, and ideally removing or bypassing, dead Safety Connect hardware.
+Look for an SR5 or Trail/TRD without Safety Connect. Check the build sheet for the exact vehicle and use the [inspection checklist]({{< relref "/tools/vehicles/vehicle-telematics-inspection-checklist" >}}) to confirm the equipment.
 
-Many older Toyota Safety Connect systems no longer function because 3G service was retired. That is not the same as "no hardware was installed." For this category, no SOS and no telematics hardware remains the standard.
+[Toyota's 3G disclosure](https://dealerdaily.toyota.com/home/home/ViewPDFDocument/DisclosureForm%24Toyota_Customer_Disclosure_Form.pdf) lists equipped 2010–2019 4Runners. A retired service can leave the hardware in the vehicle. I would pass on an equipped example, including a Limited with Safety Connect.
 
-Verified clean, this is the rugged-only pick: body-on-frame construction, a proven 4.0L V6, and available 4WD for rural roads, bad weather, towing, and off-road use. The tradeoffs are old ergonomics, older safety tech, and poor fuel economy, roughly 17 city / 22 highway. If you do not need the towing or off-road capability, the RAV4 is the better quality pick.
+The reasons to choose a 4Runner are its body-on-frame construction, a proven 4.0L V6, and available 4WD for rural roads, bad weather, towing, and off-road use. The tradeoffs are old ergonomics, older safety tech, and poor fuel economy, roughly 17 city / 22 highway. If you do not need the towing or off-road capability, the RAV4 is the better quality pick.

@@ -1,6 +1,6 @@
 ---
 title: "Maple"
-description: "Cloud AI chat and a local OpenAI-compatible proxy with public code and documented enclave attestation"
+description: "Cloud AI with protected model processing. Maple Work's web searches and connected apps are outside that protection."
 date: 2026-10-25T00:00:00-07:00
 draft: false
 image: "/images/tools/maple-logo.svg"
@@ -22,6 +22,7 @@ What it offers:
 
 Limits:
 
+- [Maple Work](https://maple.ai/proof) runs its models in protected computing environments called enclaves. Maple says that protection does not extend to handoffs, web searches or connected apps.
 - The documented trust boundary includes TEE hardware, Maple's approved software measurements and signing key, and the model provider's enclave. Maple says your client checks its enclave, which checks the model's enclave. Matching an approved measurement does not establish that the software matches the public source. That requires rebuilding and comparing measurements separately.
 - The browser verifier is delivered by Maple when the page loads. For greater control over the client code, review the desktop app or build the proxy from source.
 - Maple's security page says it has not yet been audited. Public source and attestation do not replace an independent security audit; a planned SOC 2 audit is not a completed assessment of its inference security.

@@ -1,25 +1,24 @@
 ---
 title: "Radar Chat"
-description: "Signal-based mobile messenger with Bitcoin Lightning; payment nodes receive connection data"
+description: "Signal chats and Bitcoin Lightning payments in a separate app. Older Android chat backups may fail to restore."
 date: 2026-10-04T09:00:00-07:00
 draft: false
 image: "/images/tools/radar-chat-logo.png"
 linkToTool: "https://radar.chat/"
 statusLabels:
+  - "⚠ Payment nodes see your IP"
   - "Mobile only"
 weight: 50
 ---
 
-Radar Chat combines messaging on Signal's network with a Bitcoin Lightning wallet. It is an independent project from the team behind Cake Wallet and is not affiliated with or endorsed by Signal Messenger. Its [official documentation](https://radar.chat/support) describes:
+Radar is an [independent messenger](https://radar.chat/support) for iPhone and Android. It connects to Signal's network and includes a self-custody Bitcoin Lightning wallet.
 
-- End-to-end encrypted messages and calls using the Signal protocol
-- Compatibility with existing Signal contacts
-- Self-custodial Bitcoin Lightning payments inside conversations, with wallet keys held on the device
-- Free iOS and Android apps, with no subscription tiers
-- AGPLv3 source code for [iOS](https://github.com/radar-labs/Radar) and [Android](https://github.com/radar-labs/radar-android)
+On iPhone, [Radar](https://apps.apple.com/us/app/radar-chat-bitcoin/id6753939776) may be useful if you want to keep a second number separate from the one you use in Signal. [Signal's own app supports one registered number per phone](https://support.signal.org/hc/en-us/articles/360007319251-Dual-Sim). Using both apps for separate numbers is an unofficial setup. Use numbers you control and check that both apps can send and receive before relying on them.
 
-The [privacy policy](https://radar.chat/privacy) says messaging uses Signal's servers, optional contact discovery processes address-book information, and payment nodes receive your IP address and transaction or channel data. Radar says its own nodes do not retain that data; third-party nodes have their own practices. The developer's [Google Play disclosure](https://play.google.com/store/apps/details?id=com.radarlabs.radar) also lists personal information and contacts as data it may collect, and contacts as data it may share.
+**Payment nodes can see your IP address and the transactions or channel data you send through them.** [Radar's privacy policy](https://radar.chat/privacy) says its own nodes do not retain that information. Third-party nodes have their own policies.
 
-Keep a secure offline wallet backup: Radar says it cannot recover a lost seed phrase or funds. There are currently no built-in fiat purchases, cash-outs, or cryptocurrency swaps. These are documented provider claims, rather than an independent security assessment of Radar.
+**Android chat backups made before [Radar 1.0.9](https://github.com/radar-labs/radar-android/releases/tag/v1.0.9) are unlikely to restore.** Radar recommends making a fresh backup after updating. That warning concerns Android chat history. Wallet recovery is separate.
 
-Logo from Radar's [official press kit](https://radar.chat/press).
+Before uninstalling the app, verify that you can recover your wallet and keep your recovery phrase private. Uninstalling removes local data and leaves the account registered.
+
+Logo from Radar's [press kit](https://radar.chat/press).

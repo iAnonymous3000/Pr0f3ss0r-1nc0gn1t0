@@ -1,6 +1,6 @@
 ---
 title: "Apple AirTag"
-description: "Find My item tracker for keys, bags, luggage, and everyday items"
+description: "Find My tracker for belongings. Android deletes unknown tracker alerts after 48 hours."
 date: 2026-04-23T00:00:00-07:00
 draft: false
 image: "/images/tools/airtag-logo.svg"
@@ -15,8 +15,8 @@ Apple AirTag is an item tracker that works through the Find My network. Key feat
 - Lost Mode support
 - Built-in unwanted-tracking alerts and sound features
 
-Tradeoffs:
+Use a [compatible iPhone or iPad](https://support.apple.com/en-us/101602) for setup. Use AirTags for belongings and respect other people's consent.
 
-- Requires the Apple ecosystem for the best experience
-- Not appropriate for tracking people without explicit consent
-- Safety alerts and responsible setup are part of using item trackers well
+## If you receive an unexpected alert
+
+If someone may be monitoring you, [seek help from a safer device](https://www.techsafety.org/resources-survivors/technology-safety-plan) before making changes. [Android deletes unknown tracker alerts](https://support.google.com/android/answer/13658562?hl=en) after 48 hours. Turning off alerts immediately erases earlier alerts. If it's safe, save the details somewhere only you can access before changing the setting.

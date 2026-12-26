@@ -1,6 +1,6 @@
 ---
 title: "Silent Link"
-description: "No-KYC global eSIM for situational private connectivity"
+description: "Travel eSIM with no ID check at signup. Your location is still visible to the mobile network."
 date: 2026-05-18T16:24:05-07:00
 draft: false
 image: "/images/tools/silent-link-logo.png"
@@ -9,10 +9,10 @@ recommendationLabel: "Situational eSIM pick"
 ---
 Silent Link is a no-KYC global eSIM service for private mobile data and limited phone-number workflows. Key features include:
 
-- No identity verification required for signup
+- [Silent Link advertises signup without ID verification](https://silent.link/)
 - Global eSIM connectivity across many countries
 - Cryptocurrency payment options, including Bitcoin, Lightning, and Monero
 - Data-focused plans for travel or secondary connectivity
 - Optional identity plans with limited SMS/number functionality
 
-Use Silent Link when you need a situational travel, data-only, or pseudonymous eSIM workflow. Do not treat it as a full phone-plan replacement: voice, outbound SMS, availability, reliability, and local telecom rules can all shape the real-world tradeoff.
+A [mobile network can still observe your location](https://ssd.eff.org/module/mobile-phones-location-tracking) when your device connects. Check number access, renewal, voice and SMS limits for the plan and country you're considering. Keep another way to recover important accounts.

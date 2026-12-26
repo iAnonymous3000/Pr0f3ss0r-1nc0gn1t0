@@ -22,7 +22,7 @@ The [hardware specifications](https://shop.opnsense.com/product/dec750-opnsense-
 
 The [official shop](https://shop.opnsense.com/product/dec750-opnsense-desktop-security-appliance/) lists **€1,048**, including a power supply and matching cord. Select the US cord. It lists stock with possible dispatch delays and offers [US shipping](https://shop.opnsense.com/shipping-delivery/). This is a direct import; confirm the dollar charge, delivery cost, taxes, and import fees before buying.
 
-For one Wi-Fi access point, add a [U6+ US model](https://store.ui.com/us/en/products/u6-plus) at **\$139 including the displayed surcharge** and a [15 W PoE adapter](https://store.ui.com/us/en/products/u-poe-af) at **\$8**. The merchandise estimate is **€1,048 plus \$147**; a complete delivered quote must also include cables, shipping, taxes, and import charges.
+For Wi-Fi, budget separately for an access point such as the [U6+ US model](https://store.ui.com/us/en/products/u6-plus) and a [15 W PoE adapter](https://store.ui.com/us/en/products/u-poe-af). Check the delivered price for your location, including cables, shipping, taxes and import charges.
 
 This example assumes existing ISP equipment and a compatible computer for [license-free local UniFi management](https://help.ui.com/hc/en-us/articles/34210126298775-Self-Hosting-UniFi). Budget for three Ethernet cables and any installation work; add a switch or more access points if needed. The [U6+ uplink is gigabit](https://techspecs.ui.com/unifi/wifi/u6-plus), so this example does not provide multi-gigabit Wi-Fi backhaul. The access point also needs its own firmware maintenance.
 

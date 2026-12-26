@@ -17,7 +17,9 @@ Why it is included:
 - Offers optional Families variants for malware blocking and malware plus adult-content blocking
 - Cloudflare documents commitments not to sell or use Public Resolver personal data for ad targeting and to delete limited public resolver logs within 25 hours
 
-Recommended setup:
+## Recommended setup
+
+[Cloudflare supports encrypted DNS](https://developers.cloudflare.com/1.1.1.1/encryption/). Entering an IP address alone does not guarantee encrypted lookups. Check that your device or browser is using DNS over HTTPS (DoH) or DNS over TLS (DoT).
 
 - Standard resolver:
   - IPv4: 1.1.1.1 and 1.0.0.1

@@ -7,7 +7,6 @@ image: "/images/tools/confer-logo.png"
 linkToTool: "https://confer.to"
 statusLabels:
   - "TEE hardware trust model"
-  - "Limited free tier"
 ---
 Confer is a private AI assistant created by Moxie Marlinspike, founder of Signal, and publicly introduced in December 2025. Key points include:
 
@@ -18,13 +17,11 @@ Confer is a private AI assistant created by Moxie Marlinspike, founder of Signal
 - The proxy and image builds use nix and mkosi for reproducible outputs.
 - Signed releases are published to a public Sigstore transparency log.
 - Confer publishes public repositories for the confidential-computing image and proxy.
-- The free guest plan has 20 messages per day and up to 5 saved chats.
-- Membership is $34.99 per month for unlimited messages, unlimited chats, file attachments, folder file attachments, and a 2-day free trial.
 
-The trust model is end-to-TEE, not classic end-to-end encryption. The operator is designed not to see prompts by default, but the trust boundary moves to TEE hardware, remote attestation, reproducible builds, and the transparency log. TEE side channels remain a risk class to evaluate separately.
+[Confer describes processing prompts in a confidential virtual machine](https://confer.to/blog/2026/01/private-inference/). The model needs the prompt in readable form inside that environment. Privacy depends on the hardware, the software running there and the client's ability to verify the environment.
 
 The current primary docs do not publish a formal third-party security audit. Confer's attestation and reproducible-build path is continuous verifiability, not the same thing as an audit. The current docs also do not claim anonymous paid signup or anonymous payment, so treat the paid tier as identifying until Confer documents otherwise.
 
 Use Confer when the prompts themselves are sensitive and you still need cloud inference. Use Ensu when local-only inference is a better fit, and use Proton Lumo when Proton ecosystem integration matters more than inference-time confidentiality.
 
-Sources: [About Confer](https://confer.to/about.md), [Private inference](https://confer.to/blog/2026/01/private-inference/), [passkey encryption](https://confer.to/blog/2025/12/passkey-encryption/), and [ConferLabs on GitHub](https://github.com/conferlabs/).
+Read about [passkey encryption](https://confer.to/blog/2025/12/passkey-encryption/) and [ConferLabs on GitHub](https://github.com/conferlabs/).

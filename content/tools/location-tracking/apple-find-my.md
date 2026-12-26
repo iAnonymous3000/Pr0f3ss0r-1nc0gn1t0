@@ -1,6 +1,6 @@
 ---
 title: "Apple Find My"
-description: "Private device, item, and location sharing for Apple households"
+description: "Find Apple devices and belongings. Family members can retain some controls even when location sharing is off."
 date: 2026-04-23T00:00:00-07:00
 draft: false
 image: "/images/tools/apple-find-my-logo.jpg"
@@ -9,14 +9,12 @@ linkToTool: "https://www.apple.com/icloud/find-my/"
 
 Apple Find My helps locate Apple devices, AirTag items, compatible accessories, and opted-in friends or family members. Key features include:
 
-- Location sharing is opt-in and controlled by the user
+- Separate controls for sharing your location and individual items
 - Find My network support for offline devices and compatible items
 - Works with AirTag and third-party Find My network accessories
 - Built into Apple devices without requiring a separate family-tracking app
 - Strong fit for Apple households that want location sharing without an ad-driven tracker ecosystem
 
-Tradeoffs:
+**Family Sharing can still allow device actions.** With Find My set up, [Apple says family members](https://support.apple.com/en-us/105107) can play a sound, put a missing device in Lost Mode or erase it remotely even when you don't share your location with them.
 
-- Best inside the Apple ecosystem
-- Any family location sharing still requires clear consent and careful expectations
-- Item trackers can be misused, so unwanted-tracking alerts and safety settings matter
+If you suspect monitoring, [make a safety plan](https://www.techsafety.org/resources-survivors/technology-safety-plan) before changing access. Check three things separately. Who can see your location? Who shares individual items? Who belongs to your family group?

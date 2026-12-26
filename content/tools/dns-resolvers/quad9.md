@@ -17,7 +17,9 @@ Why it is included:
 - No account or dashboard required
 - Good default for routers, operating systems, and browsers that support custom DNS
 
-Recommended setup:
+## Recommended setup
+
+[Quad9 supports encrypted DNS](https://quad9.net/service/service-addresses-and-features/). Entering an IP address alone does not guarantee encrypted lookups. Check that your device or browser is using DNS over HTTPS (DoH) or DNS over TLS (DoT).
 
 - IPv4: 9.9.9.9 and 149.112.112.112
 - IPv6: 2620:fe::fe and 2620:fe::9

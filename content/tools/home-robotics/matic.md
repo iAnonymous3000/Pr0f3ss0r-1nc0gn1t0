@@ -1,15 +1,15 @@
 ---
 title: "Matic Robot"
-description: "Camera-based robot vacuum and mop with on-device intelligence, local home mapping, and optional cloud features"
+description: "Robot vacuum and mop with local mapping. Optional voice commands send audio to Google Gemini."
 date: 2026-05-04T00:00:00-07:00
 draft: false
 image: "/images/tools/matic-logo.png"
 linkToTool: "https://maticrobots.com/"
 recommendationLabel: "Local-first robot vacuum/mop"
 ---
-Matic Robot is one of the more interesting privacy-conscious robot vacuums because its core intelligence runs on the robot instead of relying on cloud processing. [Matic says](https://maticrobots.com/privacy-policy) audio and video data stay in the home except for explicitly authorized support cases, maps stream locally to the app over Wi-Fi, and remote access uses an encrypted cloud connection only if you enable it.
+Matic maps the home on the robot. Its [privacy policy](https://maticrobots.com/privacy-policy) describes local map streaming over Wi-Fi and an encrypted cloud connection for optional remote access.
 
-That makes it a qualified recommendation for convenience-focused privacy users, not a blanket privacy-safe smart-home device.
+**Voice commands use a cloud service.** [Matic says](https://maticrobots.com/blog/how-your-voice-data-is-handled) the robot detects the wake word locally. With Matic Cues voice control enabled, it sends the command audio captured after the chime to Google's Gemini for interpretation.
 
 What stands out:
 
@@ -31,14 +31,14 @@ Tradeoffs:
 
 - As of May 2026, [Matic lists](https://maticrobots.com/product) the robot at $1,245, with optional add-ons such as Annual Bag Pass and Matic Care.
 - Consumables are part of the ownership model: HEPA bags, mop rolls, brush rolls, side brushes, water tank parts, and descaling pouches.
-- Matic currently ships only within the United States.
+- Confirm delivery and warranty coverage for your address. Matic's [shipping page](https://support.maticrobots.com/does-matic-ship-internationally) and [terms](https://maticrobots.com/terms) give different answers about international delivery.
 - Reviews are mixed. [WIRED](https://www.wired.com/review/matic-robot-vacuum/) was extremely positive, while [RTINGS](https://www.rtings.com/robot-vacuum/reviews/matic/robot) praised obstacle avoidance but criticized cleaning performance, corners, baseboards, pet hair, stains, and navigation reliability.
 
 Recommended setup:
 
 - Use local control first, with the robot and phone on the same trusted local network where possible.
 - Decline optional telemetry, usage logging, consumables tracking, and diagnostic sharing unless you actually need them.
-- Disable remote access unless required.
+- Leave voice commands off if you want command audio to stay at home. Disable remote access unless you need it.
 - Do not enable automatic video, Error Clip, or pet-waste clip sharing.
 - Put it on an IoT VLAN or separate Wi-Fi network if your router supports it.
 - Keep firmware updated deliberately, because the product is still evolving quickly through software releases.

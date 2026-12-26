@@ -1,6 +1,6 @@
 ---
 title: "Proton Lumo"
-description: "AI assistant with zero-access encrypted chat history from Proton"
+description: "AI assistant with encrypted chat history. Optional web search and feedback can share parts of a conversation."
 date: 2026-06-09T00:00:00-07:00
 draft: false
 image: "/images/tools/proton-lumo-logo.svg"
@@ -13,7 +13,7 @@ Proton Lumo is Proton's cloud AI assistant for web, iOS, and Android. Proton lau
 
 - Saved chat history is protected with zero-access encryption. That is the cryptographic guarantee.
 - Inference is different. Prompts are sent to Proton-controlled GPU servers, decrypted there, processed, and erased after the response.
-- Proton says it keeps no logs of prompts or replies, does not store chat timestamps, IP addresses, or chat context, does not train on chats, and does not send data to third parties.
+- Proton says it does not log ordinary conversations or train on them. [Optional actions change what is shared](https://proton.me/lumo/privacy-policy). Web search can send a simplified request to partner services. Sending feedback shares an anonymized version of your prompt and Lumo's reply with the team.
 - That inference-time privacy is a policy and service-design guarantee, not TEE or remote-attestation confidentiality.
 - Current models include Nemo, OpenHands 32B, OLMO 2 32B, GPT-OSS 120B, Qwen, Ernie 4.5 VL 28B, Apertus, and Kimi K2.
 - The models run on servers Proton controls.

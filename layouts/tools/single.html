@@ -44,7 +44,8 @@
 
         {{- with .File }}
           <p class="tool-single-meta">
-            <a href="https://github.com/{{ site.Params.githubUsername }}/{{ site.Params.githubRepo }}/edit/main/content/{{ .Path }}" target="_blank" rel="noopener noreferrer">Suggest Changes</a>
+            <a href="https://github.com/{{ site.Params.githubUsername }}/{{ site.Params.githubRepo }}/edit/main/content/{{ .Path }}" target="_blank" rel="noopener noreferrer">Suggest changes on GitHub</a>
+            <span>Proposals are public. Leave out sensitive details.</span>
           </p>
         {{- end }}
 

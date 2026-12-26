@@ -1,14 +1,12 @@
 ---
 title: "Zcash"
-description: "Privacy-preserving cryptocurrency built around shielded transactions and zero-knowledge proofs"
+description: "Zcash supports both shielded and transparent transfers. Check what your wallet and recipient support."
 date: 2024-10-23T13:13:01-04:00
 draft: false
 image: "/images/tools/zcash-logo.jpg"
 linkToTool: "https://z.cash"
 ---
-Zcash is a privacy-preserving cryptocurrency with some of the strongest cryptographic privacy technology ever deployed in a live digital payments system. Key features include:
-- Industry-leading shielded transactions
-- Zero-knowledge proofs for strong on-chain privacy
-- Selective disclosure when users need it
-- Deep scientific and cryptographic research foundation
-- Ongoing audits, protocol work, and serious engineering rigor
+
+Zcash supports [shielded and transparent transfers](https://z.cash/learn/what-is-the-difference-between-shielded-and-transparent-zcash/). Shielded transfers use zero-knowledge proofs to protect transaction details. Transparent addresses expose activity and balances on the public blockchain.
+
+Before sending, check the type of address your recipient provided and what your wallet supports. A transfer from a shielded balance to a transparent address can make the amount public.

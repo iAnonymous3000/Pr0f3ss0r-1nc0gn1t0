@@ -1,6 +1,6 @@
 ---
 title: "Bitrefill"
-description: "Buy gift cards and mobile top-ups with cryptocurrency, subject to identity checks and issuer rules"
+description: "Gift cards and mobile top-ups paid for with crypto. A forwarded guest receipt can reveal other orders."
 date: 2026-10-25T00:00:00-07:00
 draft: false
 image: "/images/tools/bitrefill-logo.png"
@@ -14,7 +14,7 @@ statusLabels:
 
 Bitrefill sells digital gift cards, mobile top-ups, and eSIMs with cryptocurrency payment options, including Bitcoin and Lightning. It provides a way to spend cryptocurrency on products from participating merchants, subject to regional availability and issuer rules.
 
-Bitrefill's terms allow guest gift-card and mobile-top-up purchases and require a working email address or phone number. Guest checkout alone does not guarantee anonymity.
+Bitrefill's terms allow guest gift-card and mobile-top-up purchases and require a working email address or phone number. **Keep your [guest receipt](https://www.bitrefill.com/privacy/?hl=en) private.** Forwarding it can give someone access to other orders from that browser session and let them link your order history to their account.
 
 Privacy and practical limits:
 

@@ -6,4 +6,6 @@ draft: false
 weight: 74
 ---
 
-Explore location and item tracking tools with stronger privacy properties, safety controls, and mainstream usability.
+If you suspect unwanted tracking, use a safer device to [plan your next steps](https://www.techsafety.org/resources-survivors/technology-safety-plan). A change to a shared account or tracker could alert the person monitoring you.
+
+[Android deletes unknown tracker alerts](https://support.google.com/android/answer/13658562?hl=en) after 48 hours. Turning off alerts immediately erases earlier alerts. If it's safe, save the details somewhere only you can access before changing the setting.

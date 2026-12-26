@@ -1,6 +1,6 @@
 ---
 title: "Orbot"
-description: "Route mobile app traffic through Tor, with bridges and Android app selection"
+description: "Route selected apps through Tor. On Android, VPN mode can replace another VPN in the same profile."
 date: 2026-10-06T00:00:00-07:00
 draft: false
 image: "/images/tools/orbot-logo.png"
@@ -26,6 +26,7 @@ Orbot's privacy policy says it does not directly collect user activity or use th
 
 Limits:
 
+- [Android allows one active VPN service per user or profile](https://developer.android.com/develop/connectivity/vpn). Starting Orbot in VPN mode can stop your existing VPN, and starting a different VPN can stop Orbot. Check which service is active and which apps you've selected.
 - Routing through Tor does not remove identifying information from an app. Account logins, location permissions, and other device or app data can still identify you.
 - For anonymous web browsing, prefer [Tor Browser]({{< relref "/tools/browsers/tor-browser" >}}) where available. A regular browser routed through Orbot does not gain Tor Browser's fingerprinting and tracking protections.
 - Tor connections can be slower, and some services may block them. Orbot's routing network is Tor, rather than a conventional VPN provider.
