@@ -13,4 +13,8 @@ iOS provides a tightly controlled mobile platform with a strong default security
 - Lockdown Mode and privacy-focused system controls
 - Strong permission model for apps and services
 
-After you set up [iPhone Mirroring](https://support.apple.com/en-gb/120421), an authorized Mac can continue to receive notifications even when mirroring has stopped and the phone is far away, as long as the phone is on. If someone else has access to that Mac, consider what they can see. If you suspect monitoring, [plan for your safety](https://www.techsafety.org/resources-survivors/technology-safety-plan) before changing access.
+After you set up [iPhone Mirroring](https://support.apple.com/en-gb/120421), an authorized Mac can continue to receive notifications even when mirroring has stopped and the phone is far away, as long as the phone is on. If someone else has access to that Mac, consider what they can see.
+
+If you suspect monitoring, use a safer device to [make a safety plan](https://www.techsafety.org/resources-survivors/technology-safety-plan) before changing access. The other person may notice if you stop sharing.
+
+On iOS 16 or later, open [Safety Check](https://support.apple.com/guide/personal-safety/use-safety-check-ips2aad835e1/web) under **Settings → Privacy & Security**. Choose **Manage Sharing & Access** to review what you share with people and apps. Safety Check saves changes as you go. Review sharing in non-Apple accounts separately.

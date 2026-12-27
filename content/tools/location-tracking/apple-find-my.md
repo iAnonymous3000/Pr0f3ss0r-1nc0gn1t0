@@ -17,4 +17,6 @@ Apple Find My helps locate Apple devices, AirTag items, compatible accessories, 
 
 **Family Sharing can still allow device actions.** With Find My set up, [Apple says family members](https://support.apple.com/en-us/105107) can play a sound, put a missing device in Lost Mode or erase it remotely even when you don't share your location with them.
 
-If you suspect monitoring, [make a safety plan](https://www.techsafety.org/resources-survivors/technology-safety-plan) before changing access. Check three things separately. Who can see your location? Who shares individual items? Who belongs to your family group?
+If you suspect monitoring, use a safer device to [make a safety plan](https://www.techsafety.org/resources-survivors/technology-safety-plan) before changing access. The other person may notice if you stop sharing.
+
+On an iPhone with iOS 16 or later, open [Safety Check](https://support.apple.com/guide/personal-safety/use-safety-check-ips2aad835e1/web) and choose **Manage Sharing & Access**. Review who can see your location and who has access to each shared item. Check your Family Sharing group separately.
